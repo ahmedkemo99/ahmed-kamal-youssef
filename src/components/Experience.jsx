@@ -17,6 +17,20 @@ const EXPERIENCE = [
       'Creating curriculum materials and hands-on exercises.',
     ],
   },
+  {
+    role: 'AI Intern',
+    company: 'NTI / Huawei Egyptian Talent Academy',
+    type: 'Internship',
+    duration: '1 Month',
+    mode: 'AI Training Track',
+    color: 'from-orange-500 to-amber-500',
+    dotColor: 'bg-orange-500',
+    responsibilities: [
+      'Completed an 80-hour Artificial Intelligence training track and earned a 95% score.',
+      'Completed the HCIA-AI V4.0 course through Huawei ICT Academy.',
+      'The HCIA-AI certificate confirms course completion, not passing the Huawei certification exam.',
+    ],
+  },
 
   {
     role: 'Software & Web Developer',

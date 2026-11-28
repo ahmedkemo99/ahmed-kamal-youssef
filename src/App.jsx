@@ -22,9 +22,9 @@ import GraphicDesign    from './components/GraphicDesign';
 export default function App() {
   const [loading, setLoading] = useState(true);
 
-  // Show loader for 2.2 seconds then reveal the site
+  // Keep the branded intro brief so visitors can reach the portfolio quickly.
   useEffect(() => {
-    const timer = setTimeout(() => setLoading(false), 2200);
+    const timer = setTimeout(() => setLoading(false), 650);
     return () => clearTimeout(timer);
   }, []);
 

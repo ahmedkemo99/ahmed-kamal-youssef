@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, Download, Mail, MapPin, ChevronDown } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
-import ProfileImage from "../assets/focus.jpg";
+import ProfileImage from "../assets/focus.webp";
 
 // Typing animation roles
 const ROLES = [
@@ -206,6 +206,8 @@ export default function Hero() {
                 <img
                   src={ProfileImage}
                   alt="Ahmed Kamal"
+                  fetchPriority="high"
+                  decoding="async"
                   className="w-full h-full object-cover"
                 />
   

@@ -2,11 +2,11 @@
 // Graphic Design Portfolio Data
 // ─────────────────────────────────────────────────────────────
 
-import neonImage from '../assets/NEON.jpg';
-import iceCreamImage from '../assets/ice cream.jpg';
-import eventImage from '../assets/event 1.png';
-import meNemoImage from '../assets/me & nemo.png';
-import engagement3 from '../assets/engagement3.jpg';
+import neonImage from '../assets/NEON.webp';
+import iceCreamImage from '../assets/ice cream.webp';
+import eventImage from '../assets/event 1.webp';
+import meNemoImage from '../assets/me & nemo.webp';
+import engagement3 from '../assets/engagement3.webp';
 
 
 // ─────────────────────────────────────────────────────────────

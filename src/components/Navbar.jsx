@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Menu, X, Code2 } from 'lucide-react';
-import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
   { id: 'home',           label: 'Home' },
@@ -100,9 +99,8 @@ export default function Navbar() {
             ))}
           </div>
 
-          {/* Right: Theme toggle + mobile menu */}
+          {/* Mobile menu */}
           <div className="flex items-center gap-2">
-            <ThemeToggle />
             <button
               className="lg:hidden p-2.5 rounded-xl border border-slate-200/50 dark:border-slate-800/40 bg-slate-100/50 dark:bg-slate-900/50 text-slate-600 dark:text-slate-300 cursor-pointer"
               onClick={() => setMobileOpen((o) => !o)}

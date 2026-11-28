@@ -1,8 +1,8 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Award, Plus, Clock } from 'lucide-react';
-import FrontEndCertificate from "../assets/FrontEnd.png";
-import BackEndCertificate from "../assets/BackEnd.png";
+import { Clock } from 'lucide-react';
+import FrontEndCertificate from "../assets/FrontEnd.webp";
+import BackEndCertificate from "../assets/BackEnd.webp";
 
 // Placeholder certifications — user can fill in real ones later
 const CERTIFICATIONS = [
@@ -69,6 +69,8 @@ export default function Certifications() {
               <img
                   src={cert.image}
                   alt={cert.title}
+                  loading="lazy"
+                  decoding="async"
                   className="w-full h-48 object-cover rounded-xl border border-slate-300"
               />
               <div className="space-y-1">

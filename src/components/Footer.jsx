@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Mail, Code2, ArrowUp, Heart } from 'lucide-react';
+import { Mail, Code2, ArrowUp } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 
 const NAV_LINKS = [

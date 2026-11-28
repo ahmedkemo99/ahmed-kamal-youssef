@@ -12,8 +12,8 @@ export default function CategoryFilter({ categories, active, onChange }) {
           whileTap={{ scale: 0.97 }}
           className={`px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-300 cursor-pointer ${
             active === cat
-              ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-500/20 border border-violet-500'
-              : 'glass border border-slate-200/50 dark:border-slate-800/40 text-slate-600 dark:text-slate-400 hover:border-violet-500/30'
+              ? 'bg-gradient-to-r from-orange-600 to-stone-600 text-white shadow-lg shadow-orange-500/20 border border-orange-500'
+              : 'glass border border-stone-200/50 dark:border-stone-800/40 text-stone-600 dark:text-stone-400 hover:border-orange-500/30'
           }`}
         >
           {cat}

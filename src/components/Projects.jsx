@@ -34,8 +34,8 @@ const PROJECTS = [
     category: 'web',
     categoryLabel: 'Frontend Web App',
     icon: Globe,
-    gradient: 'from-violet-600 to-cyan-500',
-    glowColor: 'shadow-violet-500/20',
+    gradient: 'from-orange-600 to-amber-500',
+    glowColor: 'shadow-orange-500/20',
     description: 'A fully responsive travel booking portal built with React and Vite, featuring multi-page routing, form validation, and modern UI.',
     longDescription:
       'A premium client-facing travel booking interface designed with modern aesthetics and fast performance. Built on React and Vite for blazing-fast load times, it supports multi-page routing via React Router DOM. Features include interactive destination browsing, a booking form with client-side validation (email, date, contact), responsive layout for all screen sizes, and custom animations.',
@@ -96,21 +96,21 @@ export default function Projects() {
   return (
     <section
       id="projects"
-      className="w-full py-28 relative overflow-hidden bg-slate-50/40 dark:bg-slate-950/40 flex justify-center"
+      className="w-full py-28 relative overflow-hidden bg-stone-50/40 dark:bg-stone-950/40 flex justify-center"
     >
-      <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-violet-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute top-1/3 right-0 w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto px-6 md:px-10 relative z-10">
 
         {/* Header */}
         <div className="text-center mb-16">
-          <p className="text-xs sm:text-sm font-extrabold tracking-widest text-violet-600 dark:text-violet-400 uppercase mb-3">
+          <p className="text-xs sm:text-sm font-extrabold tracking-widest text-orange-600 dark:text-orange-400 uppercase mb-3">
             Portfolio
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-stone-900 dark:text-white">
             Featured Projects
           </h2>
-          <div className="w-16 h-[3px] bg-gradient-to-r from-violet-500 to-cyan-400 mx-auto mt-5 rounded-full" />
+          <div className="w-16 h-[3px] bg-gradient-to-r from-orange-500 to-amber-400 mx-auto mt-5 rounded-full" />
         </div>
 
         {/* Filter tabs */}
@@ -123,8 +123,8 @@ export default function Projects() {
               whileTap={{ scale: 0.97 }}
               className={`px-5 py-2.5 rounded-2xl text-sm font-semibold transition-all duration-300 cursor-pointer ${
                 filter === f.id
-                  ? 'bg-gradient-to-r from-violet-600 to-indigo-600 text-white shadow-lg shadow-violet-500/20 border border-violet-500'
-                  : 'glass border border-slate-200/50 dark:border-slate-800/40 text-slate-600 dark:text-slate-400 hover:border-violet-500/30'
+                  ? 'bg-gradient-to-r from-orange-600 to-stone-600 text-white shadow-lg shadow-orange-500/20 border border-orange-500'
+                  : 'glass border border-stone-200/50 dark:border-stone-800/40 text-stone-600 dark:text-stone-400 hover:border-orange-500/30'
               }`}
             >
               {f.label}
@@ -147,7 +147,7 @@ export default function Projects() {
                   transition={{ duration: 0.4 }}
                   whileHover={{ y: -6 }}
                   onClick={() => setSelected(project)}
-                  className={`glass border border-slate-200/50 dark:border-slate-800/40 rounded-[2rem] overflow-hidden shadow-md hover:shadow-xl hover:border-violet-500/25 transition-all duration-300 cursor-pointer group flex flex-col`}
+                  className={`glass border border-stone-200/50 dark:border-stone-800/40 rounded-[2rem] overflow-hidden shadow-md hover:shadow-xl hover:border-orange-500/25 transition-all duration-300 cursor-pointer group flex flex-col`}
                 >
                   {/* Card visual header */}
                   <div className={`relative h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden`}>
@@ -175,23 +175,23 @@ export default function Projects() {
 
                   {/* Card content */}
                   <div className="p-7 flex flex-col flex-grow">
-                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-violet-600 dark:text-violet-400 mb-2">
+                    <span className="text-[10px] font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-2">
                       {project.categoryLabel}
                     </span>
-                    <h3 className="text-lg font-bold font-display text-slate-800 dark:text-white mb-2 group-hover:text-violet-600 dark:group-hover:text-cyan-400 transition-colors">
+                    <h3 className="text-lg font-bold font-display text-stone-800 dark:text-white mb-2 group-hover:text-orange-600 dark:group-hover:text-amber-400 transition-colors">
                       {project.title}
                     </h3>
-                    <p className="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-5 line-clamp-2">
+                    <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mb-5 line-clamp-2">
                       {project.description}
                     </p>
                     <div className="flex flex-wrap gap-1.5 mt-auto">
                       {project.tech.slice(0, 3).map((t) => (
-                        <span key={t} className="text-[9px] font-bold px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 text-slate-500 dark:text-slate-400 uppercase tracking-wider">
+                        <span key={t} className="text-[9px] font-bold px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200/50 dark:border-stone-800/50 text-stone-500 dark:text-stone-400 uppercase tracking-wider">
                           {t}
                         </span>
                       ))}
                       {project.tech.length > 3 && (
-                        <span className="text-[9px] font-bold px-2.5 py-1.5 rounded-lg bg-violet-500/10 text-violet-600 dark:text-cyan-400 border border-violet-500/15 uppercase">
+                        <span className="text-[9px] font-bold px-2.5 py-1.5 rounded-lg bg-orange-500/10 text-orange-600 dark:text-amber-400 border border-orange-500/15 uppercase">
                           +{project.tech.length - 3}
                         </span>
                       )}
@@ -212,7 +212,7 @@ export default function Projects() {
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[60] bg-slate-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
+            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
           >
             <motion.div
               initial={{ scale: 0.95, y: 20, opacity: 0 }}
@@ -220,7 +220,7 @@ export default function Projects() {
               exit={{ scale: 0.95, y: 20, opacity: 0 }}
               transition={{ type: 'spring', stiffness: 300, damping: 30 }}
               onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-[#0a0a12] border border-slate-200 dark:border-slate-800 rounded-[2.5rem] overflow-hidden max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl"
+              className="bg-white dark:bg-[#0a0a12] border border-stone-200 dark:border-stone-800 rounded-[2.5rem] overflow-hidden max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl"
             >
               {/* Modal hero */}
               <div className={`relative h-48 flex-shrink-0 bg-gradient-to-br ${selected.gradient} flex items-center justify-center overflow-hidden`}>
@@ -240,25 +240,25 @@ export default function Projects() {
               {/* Scrollable content */}
               <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-grow">
                 <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-violet-600 dark:text-violet-400">
+                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">
                     {selected.categoryLabel}
                   </span>
-                  <h3 className="text-2xl font-black font-display text-slate-900 dark:text-white mt-1">
+                  <h3 className="text-2xl font-black font-display text-stone-900 dark:text-white mt-1">
                     {selected.title}
                   </h3>
                 </div>
 
                 <div>
-                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-slate-400 mb-2">Overview</h4>
-                  <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">{selected.longDescription}</p>
+                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-2">Overview</h4>
+                  <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">{selected.longDescription}</p>
                 </div>
 
                 <div>
-                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-slate-400 mb-3">Key Features</h4>
+                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-3">Key Features</h4>
                   <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                     {selected.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-slate-600 dark:text-slate-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-violet-500 mt-1.5 flex-shrink-0" />
+                      <li key={f} className="flex items-start gap-2 text-sm text-stone-600 dark:text-stone-400">
+                        <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-1.5 flex-shrink-0" />
                         {f}
                       </li>
                     ))}
@@ -266,10 +266,10 @@ export default function Projects() {
                 </div>
 
                 <div>
-                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-slate-400 mb-3">Technologies</h4>
+                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-3">Technologies</h4>
                   <div className="flex flex-wrap gap-2">
                     {selected.tech.map((t) => (
-                      <span key={t} className="text-[10px] font-bold px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 border border-slate-200/50 dark:border-slate-800/50 text-slate-600 dark:text-slate-400 uppercase tracking-wider">
+                      <span key={t} className="text-[10px] font-bold px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200/50 dark:border-stone-800/50 text-stone-600 dark:text-stone-400 uppercase tracking-wider">
                         {t}
                       </span>
                     ))}
@@ -277,13 +277,13 @@ export default function Projects() {
                 </div>
 
                 {(selected.github || selected.demo) && (
-                  <div className="flex gap-4 pt-4 border-t border-slate-100 dark:border-slate-900">
+                  <div className="flex gap-4 pt-4 border-t border-stone-100 dark:border-stone-900">
                     {selected.github && (
                       <a
                         href={selected.github}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white font-bold text-sm flex items-center gap-2 transition-colors border border-slate-700"
+                        className="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 dark:bg-stone-800 dark:hover:bg-stone-700 text-white font-bold text-sm flex items-center gap-2 transition-colors border border-stone-700"
                       >
                       <GitHubIcon size={16} />
                         Source Code
@@ -294,7 +294,7 @@ export default function Projects() {
                         href={selected.demo}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold text-sm flex items-center gap-2 hover:opacity-90 shadow-md shadow-violet-500/20 transition-all"
+                        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 text-white font-bold text-sm flex items-center gap-2 hover:opacity-90 shadow-md shadow-orange-500/20 transition-all"
                       >
                         <ExternalLink size={16} />
                         Live Demo

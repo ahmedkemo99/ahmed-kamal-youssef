@@ -67,10 +67,10 @@ export default function Navbar() {
             className="flex items-center gap-2.5 group cursor-pointer"
             aria-label="Go to top"
           >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-violet-600 to-cyan-500 flex items-center justify-center shadow-md shadow-violet-500/30 group-hover:shadow-violet-500/50 transition-all">
+            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-600 to-amber-500 flex items-center justify-center shadow-md shadow-orange-500/30 group-hover:shadow-orange-500/50 transition-all">
               <Code2 size={16} className="text-white" />
             </div>
-            <span className="font-black text-lg font-display bg-gradient-to-r from-violet-600 to-cyan-500 bg-clip-text text-transparent tracking-tight hidden sm:block">
+            <span className="font-black text-lg font-display bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent tracking-tight hidden sm:block">
               Ahmed Kamal
             </span>
           </button>
@@ -83,15 +83,15 @@ export default function Navbar() {
                 onClick={() => scrollTo(link.id)}
                 className={`relative px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 cursor-pointer ${
                   active === link.id
-                    ? 'text-violet-600 dark:text-violet-400'
-                    : 'text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-white'
+                    ? 'text-orange-600 dark:text-orange-400'
+                    : 'text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-white'
                 }`}
               >
                 {link.label}
                 {active === link.id && (
                   <motion.div
                     layoutId="nav-indicator"
-                    className="absolute inset-0 rounded-xl bg-violet-500/10 dark:bg-violet-500/15 border border-violet-500/20"
+                    className="absolute inset-0 rounded-xl bg-orange-500/10 dark:bg-orange-500/15 border border-orange-500/20"
                     transition={{ type: 'spring', stiffness: 350, damping: 30 }}
                   />
                 )}
@@ -102,7 +102,7 @@ export default function Navbar() {
           {/* Mobile menu */}
           <div className="flex items-center gap-2">
             <button
-              className="lg:hidden p-2.5 rounded-xl border border-slate-200/50 dark:border-slate-800/40 bg-slate-100/50 dark:bg-slate-900/50 text-slate-600 dark:text-slate-300 cursor-pointer"
+              className="lg:hidden p-2.5 rounded-xl border border-stone-200/50 dark:border-stone-800/40 bg-stone-100/50 dark:bg-stone-900/50 text-stone-600 dark:text-stone-300 cursor-pointer"
               onClick={() => setMobileOpen((o) => !o)}
               aria-label="Toggle menu"
             >
@@ -131,8 +131,8 @@ export default function Navbar() {
                 onClick={() => scrollTo(link.id)}
                 className={`w-full text-left px-5 py-3.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer ${
                   active === link.id
-                    ? 'bg-violet-500/10 text-violet-600 dark:text-violet-400 border border-violet-500/20'
-                    : 'text-slate-600 dark:text-slate-300 hover:bg-slate-100/60 dark:hover:bg-slate-900/50'
+                    ? 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20'
+                    : 'text-stone-600 dark:text-stone-300 hover:bg-stone-100/60 dark:hover:bg-stone-900/50'
                 }`}
               >
                 {link.label}

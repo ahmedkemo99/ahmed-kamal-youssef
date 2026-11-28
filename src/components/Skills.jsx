@@ -62,19 +62,19 @@ export default function Skills() {
       className="w-full py-28 relative overflow-hidden flex justify-center"
     >
       {/* Accent background blob */}
-      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-cyan-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 left-1/4 w-[400px] h-[400px] bg-amber-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto px-6 md:px-10 relative z-10">
 
         {/* Section header */}
         <div className="text-center mb-20">
-          <p className="text-xs sm:text-sm font-extrabold tracking-widest text-violet-600 dark:text-violet-400 uppercase mb-3">
+          <p className="text-xs sm:text-sm font-extrabold tracking-widest text-orange-600 dark:text-orange-400 uppercase mb-3">
             My Skills
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-stone-900 dark:text-white">
             Technical Expertise
           </h2>
-          <div className="w-16 h-[3px] bg-gradient-to-r from-violet-500 to-cyan-400 mx-auto mt-5 rounded-full" />
+          <div className="w-16 h-[3px] bg-gradient-to-r from-orange-500 to-amber-400 mx-auto mt-5 rounded-full" />
         </div>
 
         {/* Main skills layout */}
@@ -93,11 +93,11 @@ export default function Skills() {
                   whileTap={{ scale: 0.97 }}
                   className={`flex-shrink-0 lg:w-full text-left p-4 rounded-2xl flex items-center gap-3 border transition-all duration-300 cursor-pointer ${
                     isActive
-                      ? 'bg-gradient-to-r from-violet-600 to-indigo-600 border-violet-500 text-white shadow-lg shadow-violet-500/20'
-                      : 'glass border-slate-200/50 dark:border-slate-800/40 text-slate-600 dark:text-slate-300 hover:border-violet-500/25'
+                      ? 'bg-gradient-to-r from-orange-600 to-stone-600 border-orange-500 text-white shadow-lg shadow-orange-500/20'
+                      : 'glass border-stone-200/50 dark:border-stone-800/40 text-stone-600 dark:text-stone-300 hover:border-orange-500/25'
                   }`}
                 >
-                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${isActive ? 'bg-white/20' : 'bg-violet-500/10 text-violet-500'}`}>
+                  <div className={`w-9 h-9 rounded-xl flex items-center justify-center flex-shrink-0 ${isActive ? 'bg-white/20' : 'bg-orange-500/10 text-orange-500'}`}>
                     <Icon size={18} />
                   </div>
                   <span className="font-bold text-sm tracking-wide whitespace-nowrap">{cat.label}</span>
@@ -107,7 +107,7 @@ export default function Skills() {
           </div>
 
           {/* Skill bars */}
-          <div className="lg:col-span-8 glass border border-slate-200/50 dark:border-slate-800/40 rounded-[2rem] p-8 sm:p-10 min-h-[320px] flex flex-col justify-center shadow-lg">
+          <div className="lg:col-span-8 glass border border-stone-200/50 dark:border-stone-800/40 rounded-[2rem] p-8 sm:p-10 min-h-[320px] flex flex-col justify-center shadow-lg">
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
@@ -120,15 +120,15 @@ export default function Skills() {
                 {SKILLS[activeTab].map((skill, idx) => (
                   <div key={skill.name} className="space-y-2.5">
                     <div className="flex justify-between items-center text-sm">
-                      <span className="font-semibold text-slate-700 dark:text-slate-300">{skill.name}</span>
-                      <span className="font-bold text-violet-600 dark:text-cyan-400">{skill.level}%</span>
+                      <span className="font-semibold text-stone-700 dark:text-stone-300">{skill.name}</span>
+                      <span className="font-bold text-orange-600 dark:text-amber-400">{skill.level}%</span>
                     </div>
-                    <div className="h-2.5 w-full bg-slate-200/70 dark:bg-slate-800/70 rounded-full overflow-hidden">
+                    <div className="h-2.5 w-full bg-stone-200/70 dark:bg-stone-800/70 rounded-full overflow-hidden">
                       <motion.div
                         initial={{ width: 0 }}
                         animate={{ width: `${skill.level}%` }}
                         transition={{ duration: 1, ease: 'easeOut', delay: idx * 0.1 }}
-                        className="h-full bg-gradient-to-r from-violet-600 to-cyan-500 rounded-full relative"
+                        className="h-full bg-gradient-to-r from-orange-600 to-amber-500 rounded-full relative"
                       >
                         {/* Shine effect */}
                         <div className="absolute inset-0 bg-gradient-to-r from-transparent via-white/20 to-transparent rounded-full" />
@@ -143,7 +143,7 @@ export default function Skills() {
 
         {/* Tech badge cloud */}
         <div className="max-w-5xl mx-auto text-center">
-          <p className="text-xs sm:text-sm font-extrabold tracking-widest text-slate-400 dark:text-slate-500 uppercase mb-10">
+          <p className="text-xs sm:text-sm font-extrabold tracking-widest text-stone-400 dark:text-stone-500 uppercase mb-10">
             Technologies &amp; Tools
           </p>
           <div className="flex flex-wrap justify-center gap-3">
@@ -155,7 +155,7 @@ export default function Skills() {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.03, duration: 0.3 }}
                 whileHover={{ y: -4, scale: 1.05 }}
-                className="px-5 py-2.5 rounded-2xl glass border border-slate-200/50 dark:border-slate-800/40 text-xs sm:text-sm font-semibold text-slate-600 dark:text-slate-400 cursor-default shadow-sm hover:border-violet-500/30 hover:text-violet-600 dark:hover:text-cyan-400 transition-colors"
+                className="px-5 py-2.5 rounded-2xl glass border border-stone-200/50 dark:border-stone-800/40 text-xs sm:text-sm font-semibold text-stone-600 dark:text-stone-400 cursor-default shadow-sm hover:border-orange-500/30 hover:text-orange-600 dark:hover:text-amber-400 transition-colors"
               >
                 {tech}
               </motion.span>

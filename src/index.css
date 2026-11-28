@@ -6,18 +6,26 @@
 @theme {
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Manrope', system-ui, -apple-system, sans-serif;
+  --color-orange-400: #ed8b70;
+  --color-orange-500: #d9664b;
+  --color-orange-600: #bd503b;
+  --color-orange-900: #43261f;
+  --color-amber-300: #f0d9ad;
+  --color-amber-400: #e4c17f;
+  --color-amber-500: #caa35f;
+  --color-amber-600: #a47c42;
 }
 
 :root {
   color-scheme: dark;
-  --background: 8, 9, 13;
-  --foreground: 235, 238, 247;
-  --card: 15, 17, 25;
-  --card-border: 42, 45, 61;
-  --primary: 139, 92, 246;
-  --secondary: 34, 211, 238;
-  --accent: 129, 140, 248;
-  --glow-color: rgba(99, 102, 241, 0.16);
+  --background: 12, 12, 11;
+  --foreground: 239, 235, 226;
+  --card: 22, 21, 19;
+  --card-border: 55, 51, 46;
+  --primary: 217, 102, 75;
+  --secondary: 228, 193, 127;
+  --accent: 194, 113, 86;
+  --glow-color: rgba(206, 91, 64, 0.16);
   scroll-behavior: smooth;
   scroll-padding-top: 5rem;
   background: rgb(var(--background));
@@ -31,8 +39,8 @@ body {
   min-height: 100vh;
   overflow-x: hidden;
   background:
-    radial-gradient(ellipse at 78% 7%, rgba(59, 42, 112, 0.14), transparent 34rem),
-    radial-gradient(ellipse at 4% 44%, rgba(18, 73, 94, 0.08), transparent 30rem),
+    radial-gradient(ellipse at 78% 7%, rgba(104, 51, 37, 0.16), transparent 34rem),
+    radial-gradient(ellipse at 4% 44%, rgba(100, 79, 48, 0.08), transparent 30rem),
     rgb(var(--background));
   color: rgb(var(--foreground));
   font-family: var(--font-sans);
@@ -40,7 +48,7 @@ body {
   text-rendering: optimizeLegibility;
 }
 
-::selection { color: #fff; background: rgba(124, 93, 240, 0.55); }
+::selection { color: #fffaf2; background: rgba(190, 80, 59, 0.75); }
 a { color: inherit; text-decoration: none; }
 button, input, textarea { font: inherit; }
 button { -webkit-tap-highlight-color: transparent; }
@@ -48,21 +56,21 @@ img { display: block; max-width: 100%; }
 section[id] { scroll-margin-top: 5rem; }
 
 ::-webkit-scrollbar { width: 8px; }
-::-webkit-scrollbar-track { background: #08090d; }
-::-webkit-scrollbar-thumb { border: 2px solid #08090d; border-radius: 999px; background: #49405f; }
-::-webkit-scrollbar-thumb:hover { background: #7662a6; }
+::-webkit-scrollbar-track { background: #0c0c0b; }
+::-webkit-scrollbar-thumb { border: 2px solid #0c0c0b; border-radius: 999px; background: #51473d; }
+::-webkit-scrollbar-thumb:hover { background: #9a644f; }
 
 .glass {
-  background: linear-gradient(145deg, rgba(21, 23, 34, 0.82), rgba(12, 14, 21, 0.78));
-  border: 1px solid rgba(145, 150, 179, 0.13);
+  background: linear-gradient(145deg, rgba(27, 25, 22, 0.86), rgba(16, 15, 14, 0.82));
+  border: 1px solid rgba(200, 177, 149, 0.14);
   box-shadow: 0 18px 60px rgba(0, 0, 0, 0.16), inset 0 1px rgba(255, 255, 255, 0.035);
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
 }
 
 .glass-navbar {
-  background: rgba(9, 10, 15, 0.78);
-  border-bottom: 1px solid rgba(145, 150, 179, 0.12);
+  background: rgba(13, 12, 11, 0.82);
+  border-bottom: 1px solid rgba(200, 177, 149, 0.12);
   box-shadow: 0 12px 40px rgba(0, 0, 0, 0.18);
   backdrop-filter: blur(22px);
   -webkit-backdrop-filter: blur(22px);
@@ -70,9 +78,9 @@ section[id] { scroll-margin-top: 5rem; }
 
 .grid-bg {
   background-image:
-    linear-gradient(rgba(146, 153, 184, 0.045) 1px, transparent 1px),
-    linear-gradient(90deg, rgba(146, 153, 184, 0.045) 1px, transparent 1px),
-    radial-gradient(ellipse at 50% 40%, rgba(76, 54, 142, 0.17), transparent 52%);
+    linear-gradient(rgba(202, 180, 153, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(202, 180, 153, 0.04) 1px, transparent 1px),
+    radial-gradient(ellipse at 50% 40%, rgba(134, 69, 47, 0.17), transparent 52%);
   background-size: 56px 56px, 56px 56px, auto;
   mask-image: linear-gradient(to bottom, black 0%, rgba(0,0,0,.8) 65%, transparent 100%);
 }
@@ -97,7 +105,7 @@ section:not(#home) > div.relative.z-10 { max-width: 76rem; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 input:focus, textarea:focus, select:focus { outline: none; border-color: rgba(var(--primary), .65); box-shadow: 0 0 0 3px rgba(var(--primary), .16); }
-:focus-visible { outline: 2px solid #8b72fa; outline-offset: 3px; }
+:focus-visible { outline: 2px solid #ed8b70; outline-offset: 3px; }
 
 @media (max-width: 640px) {
   .cursor-glow { display: none; }

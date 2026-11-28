@@ -30,12 +30,12 @@ export default function GraphicDesign() {
   return (
     <section
       id="graphic-design"
-      className="w-full min-h-screen py-28 relative overflow-hidden bg-slate-50/40 dark:bg-slate-950/40"
+      className="w-full min-h-screen py-28 relative overflow-hidden bg-stone-50/40 dark:bg-stone-950/40"
     >
       {/* Ambient background orbs */}
-      <div className="absolute top-0 right-[-10%] w-[450px] h-[450px] bg-cyan-500/5 rounded-full blur-[110px] pointer-events-none" />
+      <div className="absolute top-0 right-[-10%] w-[450px] h-[450px] bg-amber-500/5 rounded-full blur-[110px] pointer-events-none" />
 
-      <div className="absolute bottom-1/4 left-[-10%] w-[400px] h-[400px] bg-violet-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-1/4 left-[-10%] w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px] pointer-events-none" />
 
       {/* ================= HERO ================= */}
       <motion.div
@@ -46,23 +46,23 @@ export default function GraphicDesign() {
         className="w-full flex flex-col items-center justify-center text-center px-6 mb-20"
       >
         {/* Small title */}
-        <p className="text-xs sm:text-sm font-extrabold tracking-widest text-violet-600 dark:text-violet-400 uppercase mb-3">
+        <p className="text-xs sm:text-sm font-extrabold tracking-widest text-orange-600 dark:text-orange-400 uppercase mb-3">
           Portfolio
         </p>
 
         {/* Main title */}
-        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-slate-900 dark:text-white mb-5">
+        <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-stone-900 dark:text-white mb-5">
           Graphic Design
         </h2>
 
         {/* Short description */}
-        <p className="w-full max-w-3xl text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed mb-4">
+        <p className="w-full max-w-3xl text-base sm:text-lg text-stone-600 dark:text-stone-300 leading-relaxed mb-4">
           Visual identities, creative designs, and digital experiences
           crafted with purpose.
         </p>
 
         {/* Long description */}
-        <p className="w-full max-w-3xl text-sm sm:text-base text-slate-500 dark:text-slate-400 leading-relaxed mb-8">
+        <p className="w-full max-w-3xl text-sm sm:text-base text-stone-500 dark:text-stone-400 leading-relaxed mb-8">
           This section showcases my graphic design projects and visual work —
           from brand identities and social content to posters and marketing materials. Each project reflects a focus on clarity, creativity, and effective communication through design.
         </p>
@@ -72,13 +72,13 @@ export default function GraphicDesign() {
           whileHover={{ scale: 1.03 }}
           whileTap={{ scale: 0.97 }}
           onClick={scrollToGallery}
-          className="px-7 py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-shadow cursor-pointer group"
+          className="px-7 py-4 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-500 text-white font-bold text-sm inline-flex items-center justify-center gap-2 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-shadow cursor-pointer group"
         >
           Explore My Work
 
           <ArrowRight
             size={16}
-            className="group-hover:translate-x-1 transition-transform"
+            className="group-hover:transtone-x-1 transition-transform"
           />
         </motion.button>
       </motion.div>
@@ -112,7 +112,7 @@ export default function GraphicDesign() {
 
         {/* Empty state */}
         {filteredProjects.length === 0 && (
-          <p className="text-center text-sm text-slate-500 dark:text-slate-400 py-10">
+          <p className="text-center text-sm text-stone-500 dark:text-stone-400 py-10">
             No projects in this category yet.
           </p>
         )}

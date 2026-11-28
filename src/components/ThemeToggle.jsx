@@ -36,7 +36,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      className="p-2.5 rounded-xl border border-slate-200/50 dark:border-slate-800/40 bg-slate-100/50 dark:bg-slate-900/50 text-slate-600 dark:text-slate-300 hover:text-purple-600 dark:hover:text-cyan-400 transition-colors shadow-sm cursor-pointer"
+      className="p-2.5 rounded-xl border border-stone-200/50 dark:border-stone-800/40 bg-stone-100/50 dark:bg-stone-900/50 text-stone-600 dark:text-stone-300 hover:text-orange-600 dark:hover:text-amber-400 transition-colors shadow-sm cursor-pointer"
       aria-label="Toggle theme"
     >
       <motion.div

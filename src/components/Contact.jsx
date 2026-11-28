@@ -31,16 +31,16 @@ const CONTACT_INFO = [
     label: 'Email',
     value: 'a.kemo2362003@gmail.com',
     href: 'mailto:a.kemo2362003@gmail.com',
-    color: 'text-violet-500',
-    bg: 'bg-violet-500/10',
+    color: 'text-orange-500',
+    bg: 'bg-orange-500/10',
   },
   {
     icon: MapPin,
     label: 'Location',
     value: 'Faisal, Giza, Egypt',
     href: 'https://maps.google.com/?q=Faisal,Giza,Egypt',
-    color: 'text-cyan-500',
-    bg: 'bg-cyan-500/10',
+    color: 'text-amber-500',
+    bg: 'bg-amber-500/10',
   },
 ];
 
@@ -49,7 +49,7 @@ const SOCIAL_LINKS = [
     icon: GitHubIcon,
     label: 'GitHub',
     href: 'https://github.com/ahmedkamal88',
-    color: 'hover:text-slate-200',
+    color: 'hover:text-stone-200',
   },
   {
     icon: LinkedInIcon,
@@ -114,27 +114,27 @@ export default function Contact() {
   };
 
   const inputBase =
-    'w-full px-4 py-3.5 rounded-2xl bg-slate-100/60 dark:bg-slate-900/60 border border-slate-200/60 dark:border-slate-800/50 text-slate-800 dark:text-white text-sm placeholder-slate-400 dark:placeholder-slate-600 focus:border-violet-500/60 focus:ring-2 focus:ring-violet-500/15 transition-all outline-none font-sans';
+    'w-full px-4 py-3.5 rounded-2xl bg-stone-100/60 dark:bg-stone-900/60 border border-stone-200/60 dark:border-stone-800/50 text-stone-800 dark:text-white text-sm placeholder-stone-400 dark:placeholder-stone-600 focus:border-orange-500/60 focus:ring-2 focus:ring-orange-500/15 transition-all outline-none font-sans';
 
   return (
     <section
       id="contact"
-      className="w-full py-28 relative overflow-hidden bg-slate-50/40 dark:bg-slate-950/40 flex justify-center"
+      className="w-full py-28 relative overflow-hidden bg-stone-50/40 dark:bg-stone-950/40 flex justify-center"
     >
-      <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-violet-500/5 rounded-full blur-[100px] pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-[350px] h-[350px] bg-cyan-500/5 rounded-full blur-[80px] pointer-events-none" />
+      <div className="absolute top-0 left-0 w-[400px] h-[400px] bg-orange-500/5 rounded-full blur-[100px] pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-[350px] h-[350px] bg-amber-500/5 rounded-full blur-[80px] pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto px-6 md:px-10 relative z-10">
 
         {/* Section header */}
         <div className="text-center mb-20">
-          <p className="text-xs sm:text-sm font-extrabold tracking-widest text-violet-600 dark:text-violet-400 uppercase mb-3">
+          <p className="text-xs sm:text-sm font-extrabold tracking-widest text-orange-600 dark:text-orange-400 uppercase mb-3">
             Get In Touch
           </p>
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-slate-900 dark:text-white">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black font-display tracking-tight text-stone-900 dark:text-white">
             Contact Me
           </h2>
-          <div className="w-16 h-[3px] bg-gradient-to-r from-violet-500 to-cyan-400 mx-auto mt-5 rounded-full" />
+          <div className="w-16 h-[3px] bg-gradient-to-r from-orange-500 to-amber-400 mx-auto mt-5 rounded-full" />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start max-w-6xl mx-auto">
@@ -148,10 +148,10 @@ export default function Contact() {
             className="lg:col-span-5 space-y-6"
           >
             <div>
-              <h3 className="text-xl font-extrabold font-display text-slate-800 dark:text-white mb-2">
+              <h3 className="text-xl font-extrabold font-display text-stone-800 dark:text-white mb-2">
                 Let&apos;s Work Together
               </h3>
-              <p className="text-sm text-slate-500 dark:text-slate-400 leading-relaxed">
+              <p className="text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
                 I&apos;m currently open to new opportunities. Whether you have a project, 
                 a collaboration idea, or just want to say hello — my inbox is always open.
               </p>
@@ -165,14 +165,14 @@ export default function Contact() {
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-5 glass border border-slate-200/50 dark:border-slate-800/40 rounded-2xl hover:border-violet-500/30 transition-all hover:-translate-y-0.5 shadow-sm group"
+                  className="flex items-center gap-4 p-5 glass border border-stone-200/50 dark:border-stone-800/40 rounded-2xl hover:border-orange-500/30 transition-all hover:-transtone-y-0.5 shadow-sm group"
                 >
                   <div className={`w-11 h-11 rounded-xl ${bg} flex items-center justify-center ${color} flex-shrink-0 group-hover:scale-110 transition-transform`}>
                     <Icon size={20} />
                   </div>
                   <div className="min-w-0">
-                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-0.5">{label}</p>
-                    <p className="text-sm font-semibold text-slate-700 dark:text-slate-300 truncate">{value}</p>
+                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-stone-400 mb-0.5">{label}</p>
+                    <p className="text-sm font-semibold text-stone-700 dark:text-stone-300 truncate">{value}</p>
                   </div>
                 </a>
               ))}
@@ -180,7 +180,7 @@ export default function Contact() {
 
             {/* Social links */}
             <div>
-              <p className="text-[10px] font-extrabold uppercase tracking-widest text-slate-400 mb-4">Find Me Online</p>
+              <p className="text-[10px] font-extrabold uppercase tracking-widest text-stone-400 mb-4">Find Me Online</p>
               <div className="flex gap-3">
                 {SOCIAL_LINKS.map(({ icon: Icon, label, href, color }) => (
                   <motion.a
@@ -189,7 +189,7 @@ export default function Contact() {
                     target="_blank"
                     rel="noopener noreferrer"
                     whileHover={{ scale: 1.1, y: -2 }}
-                    className={`w-11 h-11 glass border border-slate-200/50 dark:border-slate-800/40 rounded-xl flex items-center justify-center text-slate-400 dark:text-slate-500 ${color} hover:border-violet-500/30 transition-colors shadow-sm`}
+                    className={`w-11 h-11 glass border border-stone-200/50 dark:border-stone-800/40 rounded-xl flex items-center justify-center text-stone-400 dark:text-stone-500 ${color} hover:border-orange-500/30 transition-colors shadow-sm`}
                     aria-label={label}
                   >
                     <Icon size={20} />
@@ -212,12 +212,12 @@ export default function Contact() {
               ref={formRef}
               onSubmit={handleSubmit}
               noValidate
-              className="glass border border-slate-200/50 dark:border-slate-800/40 rounded-[2rem] p-8 sm:p-10 shadow-lg space-y-5"
+              className="glass border border-stone-200/50 dark:border-stone-800/40 rounded-[2rem] p-8 sm:p-10 shadow-lg space-y-5"
             >
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 {/* Name */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest" htmlFor="name">
+                  <label className="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-widest" htmlFor="name">
                     Your Name
                   </label>
                   <input
@@ -236,7 +236,7 @@ export default function Contact() {
 
                 {/* Email */}
                 <div className="space-y-1.5">
-                  <label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest" htmlFor="email">
+                  <label className="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-widest" htmlFor="email">
                     Email Address
                   </label>
                   <input
@@ -256,7 +256,7 @@ export default function Contact() {
 
               {/* Subject */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest" htmlFor="subject">
+                <label className="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-widest" htmlFor="subject">
                   Subject
                 </label>
                 <input
@@ -275,7 +275,7 @@ export default function Contact() {
 
               {/* Message */}
               <div className="space-y-1.5">
-                <label className="text-xs font-bold text-slate-600 dark:text-slate-400 uppercase tracking-widest" htmlFor="message">
+                <label className="text-xs font-bold text-stone-600 dark:text-stone-400 uppercase tracking-widest" htmlFor="message">
                   Message
                 </label>
                 <textarea
@@ -298,7 +298,7 @@ export default function Contact() {
                 disabled={status === 'loading'}
                 whileHover={{ scale: status === 'loading' ? 1 : 1.02 }}
                 whileTap={{ scale: status === 'loading' ? 1 : 0.98 }}
-                className="w-full py-4 rounded-2xl bg-gradient-to-r from-violet-600 to-cyan-500 text-white font-bold flex items-center justify-center gap-2.5 shadow-lg shadow-violet-500/25 hover:shadow-violet-500/40 transition-all disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                className="w-full py-4 rounded-2xl bg-gradient-to-r from-orange-600 to-amber-500 text-white font-bold flex items-center justify-center gap-2.5 shadow-lg shadow-orange-500/25 hover:shadow-orange-500/40 transition-all disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
               >
                 {status === 'loading' ? (
                   <>

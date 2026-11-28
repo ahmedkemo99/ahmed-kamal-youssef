@@ -142,8 +142,8 @@ export default function About() {
                 AI Engineer &amp; Full Stack Developer
               </h3>
               <p className="text-sm sm:text-base text-stone-500 dark:text-stone-400 leading-relaxed">
-                I am an AI Engineer and Full Stack Developer with hands-on experience in designing and
-                developing scalable web applications using modern technologies. I currently study Software Engineering
+                I am an AI Engineer and Full Stack Developer focused on applying AI concepts alongside designing and
+                developing scalable web applications. I currently study Software Engineering
                 at New Cairo Technological University (NCTU) while actively building real-world projects and gaining
                 industry experience.
               </p>

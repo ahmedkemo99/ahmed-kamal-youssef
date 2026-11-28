@@ -47,6 +47,7 @@ const SKILLS = {
 
 // All tech stack items for the badge cloud
 const TECH_CLOUD = [
+  'AI Engineering', 'Artificial Intelligence (AI)',
   'HTML5', 'CSS3', 'JavaScript', 'PHP', 'React', 'Node.js',
   'Bootstrap 5', 'MySQL', 'phpMyAdmin', 'Git', 'GitHub',
   'VS Code', 'XAMPP', 'Arduino', 'ESP32', 'Proteus', 'IoT',

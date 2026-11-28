@@ -55,7 +55,7 @@ export default function Navbar() {
         <nav className="site-nav-inner" aria-label="Main navigation">
           <button className="site-brand" onClick={() => scrollTo('home')} aria-label="Ahmed Kamal Youssef, home">
             <span className="site-brand-mark">AK<span>/</span></span>
-            <span className="site-brand-name">AHMED KAMAL<small>SOFTWARE ENGINEER</small></span>
+            <span className="site-brand-name">AHMED KAMAL<small>AI ENGINEER / FULL STACK</small></span>
           </button>
 
           <div className="site-nav-links">

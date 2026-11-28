@@ -35,7 +35,7 @@ export default function Loader() {
           className="flex flex-col items-center gap-1"
         >
           <p className="text-white font-bold text-lg tracking-widest font-display">Ahmed Kamal</p>
-          <p className="text-stone-400 text-xs tracking-[0.25em] uppercase font-sans">Software Engineer</p>
+          <p className="text-stone-400 text-xs tracking-[0.25em] uppercase font-sans">AI Engineer</p>
         </motion.div>
 
         {/* Animated bar loader */}

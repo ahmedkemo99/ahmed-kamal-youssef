@@ -152,7 +152,7 @@ export default function Contact() {
                 Let&apos;s Work Together
               </h3>
               <p className="text-sm text-stone-500 dark:text-stone-400 leading-relaxed">
-                I&apos;m currently open to new opportunities. Whether you have a project, 
+                I&apos;m an AI Engineer and Full Stack Developer, currently open to new opportunities. Whether you have a project,
                 a collaboration idea, or just want to say hello — my inbox is always open.
               </p>
             </div>

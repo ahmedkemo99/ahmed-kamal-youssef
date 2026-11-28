@@ -27,7 +27,7 @@ export default function Hero() {
         >
           <div className="hero-kicker">
             <span className="hero-live-dot" />
-            <span>AI Engineer · Software Engineer</span>
+            <span>AI Engineer · Full Stack Developer</span>
             <i />
             <span>Available for opportunities</span>
           </div>

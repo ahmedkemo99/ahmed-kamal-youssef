@@ -1,10 +1,17 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import {
-  Globe, Layout, Server, Layers, Cpu, Wrench
+  Globe, Layout, Server, Layers, Cpu, Wrench, Brain
 } from 'lucide-react';
 
 const SERVICES = [
+  {
+    icon: Brain,
+    title: 'AI Engineering',
+    description: 'Applying artificial intelligence to practical software challenges and building thoughtful AI-enabled digital experiences.',
+    gradient: 'from-orange-600 to-amber-500',
+    tags: ['Artificial Intelligence', 'AI Applications', 'Software'],
+  },
   {
     icon: Globe,
     title: 'Web Development',

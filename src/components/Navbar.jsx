@@ -1,157 +1,116 @@
-import React, { useState, useEffect, useCallback } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Code2 } from 'lucide-react';
+import React, { useCallback, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { ArrowUpRight, Menu, X } from 'lucide-react';
 
 const NAV_LINKS = [
-  { id: 'home',           label: 'Home' },
-  { id: 'about',          label: 'About' },
-  { id: 'skills',         label: 'Skills' },
-  { id: 'experience',     label: 'Experience' },
-  { id: 'projects',       label: 'Projects' },
-  { id: 'graphic-design', label: 'Graphic Design' },
-  { id: 'services',       label: 'Services' },
-  { id: 'certifications', label: 'Certifications' },
-  { id: 'contact',        label: 'Contact' },
+  { id: 'about', label: 'About' },
+  { id: 'skills', label: 'Skills' },
+  { id: 'experience', label: 'Experience' },
+  { id: 'projects', label: 'Projects' },
+  { id: 'graphic-design', label: 'Design' },
+  { id: 'services', label: 'Services' },
+  { id: 'certifications', label: 'Certificates' },
 ];
 
 export default function Navbar() {
-  const [active, setActive]       = useState('home');
-  const [scrolled, setScrolled]   = useState(false);
+  const [active, setActive] = useState('home');
+  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
-  // Detect scroll to apply sticky glassmorphism
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 50);
+    const onScroll = () => setScrolled(window.scrollY > 24);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // IntersectionObserver to track active section
   useEffect(() => {
-    const sectionIds = NAV_LINKS.map((l) => l.id);
-    const observers = [];
-
-    sectionIds.forEach((id) => {
-      const el = document.getElementById(id);
-      if (!el) return;
-      const obs = new IntersectionObserver(
-        ([entry]) => { if (entry.isIntersecting) setActive(id); },
-        { rootMargin: '-40% 0px -55% 0px' }
+    const observers = NAV_LINKS.map(({ id }) => {
+      const section = document.getElementById(id);
+      if (!section) return null;
+      const observer = new IntersectionObserver(
+        ([entry]) => entry.isIntersecting && setActive(id),
+        { rootMargin: '-35% 0px -58% 0px' }
       );
-      obs.observe(el);
-      observers.push(obs);
-    });
+      observer.observe(section);
+      return observer;
+    }).filter(Boolean);
 
-    return () => observers.forEach((obs) => obs.disconnect());
+    return () => observers.forEach((observer) => observer.disconnect());
   }, []);
 
   const scrollTo = useCallback((id) => {
-    const el = document.getElementById(id);
-    if (el) el.scrollIntoView({ behavior: 'smooth' });
+    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
     setMobileOpen(false);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (event) => event.key === 'Escape' && setMobileOpen(false);
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   return (
     <>
-      <header
-        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? 'glass-navbar shadow-lg shadow-black/5'
-            : 'bg-transparent'
-        }`}
-      >
-        <nav className="max-w-7xl mx-auto px-6 md:px-10 flex items-center justify-between h-16">
-          {/* Logo */}
-          <button
-            onClick={() => scrollTo('home')}
-            className="flex items-center gap-2.5 group cursor-pointer"
-            aria-label="Go to top"
-          >
-            <div className="w-8 h-8 rounded-xl bg-gradient-to-br from-orange-600 to-amber-500 flex items-center justify-center shadow-md shadow-orange-500/30 group-hover:shadow-orange-500/50 transition-all">
-              <Code2 size={16} className="text-white" />
-            </div>
-            <span className="font-black text-lg font-display bg-gradient-to-r from-orange-600 to-amber-500 bg-clip-text text-transparent tracking-tight hidden sm:block">
-              Ahmed Kamal
-            </span>
+      <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
+        <nav className="site-nav-inner" aria-label="Main navigation">
+          <button className="site-brand" onClick={() => scrollTo('home')} aria-label="Ahmed Kamal Youssef, home">
+            <span className="site-brand-mark">AK<span>/</span></span>
+            <span className="site-brand-name">AHMED KAMAL<small>SOFTWARE ENGINEER</small></span>
           </button>
 
-          {/* Desktop nav links */}
-          <div className="hidden lg:flex items-center gap-6">
-            {NAV_LINKS.map((link) => (
+          <div className="site-nav-links">
+            {NAV_LINKS.map((link, index) => (
               <button
                 key={link.id}
                 onClick={() => scrollTo(link.id)}
-                className={`relative px-4 py-2 rounded-xl text-sm font-medium transition-colors duration-200 cursor-pointer ${
-                  active === link.id
-                    ? 'text-orange-600 dark:text-orange-400'
-                    : 'text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-white'
-                }`}
+                className={active === link.id ? 'is-active' : ''}
+                aria-current={active === link.id ? 'location' : undefined}
               >
-                {link.label}
-                {active === link.id && (
-                  <motion.div
-                    layoutId="nav-indicator"
-                    className="absolute inset-0 rounded-xl bg-orange-500/10 dark:bg-orange-500/15 border border-orange-500/20"
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
+                <span>{String(index + 1).padStart(2, '0')}</span>{link.label}
               </button>
             ))}
           </div>
 
-          {/* Mobile menu */}
-          <div className="flex items-center gap-2">
-            <button
-              className="lg:hidden p-2.5 rounded-xl border border-stone-200/50 dark:border-stone-800/40 bg-stone-100/50 dark:bg-stone-900/50 text-stone-600 dark:text-stone-300 cursor-pointer"
-              onClick={() => setMobileOpen((o) => !o)}
-              aria-label="Toggle menu"
-            >
-              {mobileOpen ? <X size={18} /> : <Menu size={18} />}
-            </button>
-          </div>
+          <button className="nav-contact" onClick={() => scrollTo('contact')}>
+            Contact <ArrowUpRight size={14} />
+          </button>
+
+          <button
+            className="nav-menu-toggle"
+            onClick={() => setMobileOpen((open) => !open)}
+            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+          >
+            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+          </button>
         </nav>
       </header>
 
-      {/* Mobile slide-in menu */}
       <AnimatePresence>
         {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0, x: '100%' }}
-            animate={{ opacity: 1, x: 0 }}
-            exit={{ opacity: 0, x: '100%' }}
-            transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-            className="fixed inset-y-0 right-0 z-40 w-72 glass-navbar shadow-2xl flex flex-col pt-20 pb-8 px-6 gap-2"
-          >
-            {NAV_LINKS.map((link, i) => (
-              <motion.button
-                key={link.id}
-                initial={{ opacity: 0, x: 30 }}
-                animate={{ opacity: 1, x: 0 }}
-                transition={{ delay: i * 0.05 }}
-                onClick={() => scrollTo(link.id)}
-                className={`w-full text-left px-5 py-3.5 rounded-2xl text-sm font-semibold transition-all cursor-pointer ${
-                  active === link.id
-                    ? 'bg-orange-500/10 text-orange-600 dark:text-orange-400 border border-orange-500/20'
-                    : 'text-stone-600 dark:text-stone-300 hover:bg-stone-100/60 dark:hover:bg-stone-900/50'
-                }`}
-              >
-                {link.label}
-              </motion.button>
-            ))}
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Mobile overlay */}
-      <AnimatePresence>
-        {mobileOpen && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setMobileOpen(false)}
-            className="fixed inset-0 z-30 bg-black/40 backdrop-blur-sm lg:hidden"
-          />
+          <>
+            <motion.button
+              className="mobile-nav-backdrop"
+              initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }}
+              onClick={() => setMobileOpen(false)} aria-label="Close navigation menu"
+            />
+            <motion.nav
+              id="mobile-navigation"
+              aria-label="Mobile navigation"
+              className="mobile-nav-panel"
+              initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 28 }}
+              transition={{ duration: 0.22, ease: 'easeOut' }}
+            >
+              <div className="mobile-nav-heading"><span>INDEX</span><span>01—08</span></div>
+              {NAV_LINKS.map((link, index) => (
+                <button key={link.id} onClick={() => scrollTo(link.id)} className={active === link.id ? 'is-active' : ''}>
+                  <span>{String(index + 1).padStart(2, '0')}</span>{link.label}<ArrowUpRight size={15} />
+                </button>
+              ))}
+              <button className="mobile-nav-contact" onClick={() => scrollTo('contact')}>Contact Ahmed <ArrowUpRight size={15} /></button>
+            </motion.nav>
+          </>
         )}
       </AnimatePresence>
     </>

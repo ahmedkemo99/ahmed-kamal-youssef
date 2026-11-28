@@ -87,7 +87,7 @@ export default function Experience() {
         {/* Timeline */}
         <div className="relative max-w-5xl mx-auto">
           {/* Central vertical bar */}
-          <div className="absolute top-4 bottom-4 left-5 md:left-1/2 md:-transtone-x-1/2 w-px bg-stone-200 dark:bg-stone-800/80" />
+          <div className="absolute top-4 bottom-4 left-5 md:left-1/2 md:-translate-x-1/2 w-px bg-stone-200 dark:bg-stone-800/80" />
 
           <div className="space-y-10">
             {EXPERIENCE.map((exp, index) => {
@@ -100,7 +100,7 @@ export default function Experience() {
                   }`}
                 >
                   {/* Timeline dot */}
-                  <div className="absolute left-5 md:left-1/2 -transtone-x-1/2 top-8 z-20">
+                  <div className="absolute left-5 md:left-1/2 -translate-x-1/2 top-8 z-20">
                     <div className={`w-4 h-4 rounded-full ${exp.dotColor} border-[3px] border-stone-50 dark:border-stone-950 shadow-md`} />
                   </div>
 
@@ -115,7 +115,7 @@ export default function Experience() {
                     transition={{ duration: 0.7, ease: 'easeOut' }}
                     className="w-full md:w-1/2 pl-14 md:pl-0 md:px-8"
                   >
-                    <div className="glass border border-stone-200/50 dark:border-stone-800/40 rounded-[2rem] overflow-hidden shadow-md hover:shadow-xl hover:-transtone-y-1 transition-all duration-300">
+                    <div className="glass border border-stone-200/50 dark:border-stone-800/40 rounded-[2rem] overflow-hidden shadow-md hover:shadow-xl hover:-translate-y-1 transition-all duration-300">
                       {/* Top gradient accent */}
                       <div className={`h-1 w-full bg-gradient-to-r ${exp.color}`} />
 

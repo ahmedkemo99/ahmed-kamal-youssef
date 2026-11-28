@@ -165,7 +165,7 @@ export default function Contact() {
                   href={href}
                   target={href.startsWith('http') ? '_blank' : undefined}
                   rel="noopener noreferrer"
-                  className="flex items-center gap-4 p-5 glass border border-stone-200/50 dark:border-stone-800/40 rounded-2xl hover:border-orange-500/30 transition-all hover:-transtone-y-0.5 shadow-sm group"
+                  className="flex items-center gap-4 p-5 glass border border-stone-200/50 dark:border-stone-800/40 rounded-2xl hover:border-orange-500/30 transition-all hover:-translate-y-0.5 shadow-sm group"
                 >
                   <div className={`w-11 h-11 rounded-xl ${bg} flex items-center justify-center ${color} flex-shrink-0 group-hover:scale-110 transition-transform`}>
                     <Icon size={20} />

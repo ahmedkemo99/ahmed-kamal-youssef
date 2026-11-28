@@ -55,7 +55,7 @@ export default function Services() {
       id="services"
       className="w-full py-28 relative overflow-hidden flex justify-center"
     >
-      <div className="absolute top-0 left-1/2 -transtone-x-1/2 w-[600px] h-[300px] bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
+      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-orange-500/5 rounded-full blur-[80px] pointer-events-none" />
 
       <div className="w-full max-w-7xl mx-auto px-6 md:px-10 relative z-10">
 

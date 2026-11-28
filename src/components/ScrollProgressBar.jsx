@@ -21,9 +21,9 @@ export default function ScrollProgressBar() {
   }, []);
 
   return (
-    <div className="fixed top-0 left-0 right-0 z-[100] h-[3px] bg-transparent">
+    <div className="reading-progress" aria-hidden="true">
       <motion.div
-        className="h-full bg-gradient-to-r from-orange-600 via-stone-500 to-amber-400"
+        className="reading-progress-fill"
         style={{ width: `${progress}%` }}
         transition={{ ease: 'linear' }}
       />

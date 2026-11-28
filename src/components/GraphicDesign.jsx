@@ -78,7 +78,7 @@ export default function GraphicDesign() {
 
           <ArrowRight
             size={16}
-            className="group-hover:transtone-x-1 transition-transform"
+            className="group-hover:translate-x-1 transition-transform"
           />
         </motion.button>
       </motion.div>

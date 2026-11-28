@@ -47,7 +47,7 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-sm text-stone-500 dark:text-stone-400 leading-relaxed max-w-xs">
-              Software Engineer &amp; Full Stack Developer building scalable, 
+              AI Engineer &amp; Full Stack Developer building scalable,
               premium web experiences and innovative embedded systems.
             </p>
             {/* Social icons */}

@@ -27,7 +27,7 @@ export default function Hero() {
         >
           <div className="hero-kicker">
             <span className="hero-live-dot" />
-            <span>Software Engineer</span>
+            <span>AI Engineer · Software Engineer</span>
             <i />
             <span>Available for opportunities</span>
           </div>
@@ -43,11 +43,12 @@ export default function Hero() {
           </div>
 
           <p className="hero-intro">
-            Software Engineer and Full Stack Developer focused on scalable web applications,
+            AI Engineer and Full Stack Developer focused on scalable web applications,
             clear interfaces, and embedded systems that connect software with the physical world.
           </p>
 
           <div className="hero-specialties" aria-label="Areas of work">
+            <span>AI engineering</span>
             <span>Web development</span>
             <span>Embedded systems</span>
             <span>Graphic design</span>

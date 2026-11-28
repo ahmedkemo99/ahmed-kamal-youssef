@@ -139,10 +139,10 @@ export default function About() {
 
             <div className="space-y-5">
               <h3 className="text-2xl sm:text-3xl font-extrabold font-display leading-snug bg-gradient-to-r from-orange-500 via-stone-400 to-amber-400 bg-clip-text text-transparent">
-                Software Engineer &amp; Full Stack Developer
+                AI Engineer &amp; Full Stack Developer
               </h3>
               <p className="text-sm sm:text-base text-stone-500 dark:text-stone-400 leading-relaxed">
-                I am a motivated Software Engineer and Full Stack Developer with hands-on experience in designing and
+                I am an AI Engineer and Full Stack Developer with hands-on experience in designing and
                 developing scalable web applications using modern technologies. I currently study Software Engineering
                 at New Cairo Technological University (NCTU) while actively building real-world projects and gaining
                 industry experience.

@@ -177,8 +177,9 @@ body::before {
   pointer-events: none;
 }
 .portfolio-main > section:not(#home) > .relative.z-10 {
-  width: min(100% - 8rem, 78rem);
+  width: calc(100% - 8rem);
   max-width: 78rem;
+  margin-inline: auto;
 }
 .portfolio-main > section:not(#home) > .relative.z-10 > .text-center {
   max-width: 55rem;
@@ -205,6 +206,9 @@ body::before {
   margin-top: 1.2rem;
   color: var(--paper-dim);
 }
+#skills .max-w-5xl.mx-auto.text-center { width: 100%; max-width: 64rem; }
+#skills .max-w-5xl.mx-auto.text-center > .flex.flex-wrap { display: flex; flex-direction: row; flex-wrap: wrap; justify-content: flex-start; width: 100%; }
+#skills .max-w-5xl.mx-auto.text-center > .flex.flex-wrap > span { flex: 0 0 auto; width: auto; max-width: 100%; white-space: nowrap; }
 .portfolio-main > section:not(#home) > .absolute[class*="blur-"] { display: none; }
 
 .glass {
@@ -370,7 +374,7 @@ section:not(#home) .group.glass:hover { border-color: rgba(217,102,75,.48) !impo
   .portfolio-main > section:not(#home) { padding-top: 5.5rem; padding-bottom: 5.25rem; }
   .portfolio-main > section:not(#home)::before { top: 1.45rem; left: 1.3rem; font-size: .53rem; }
   .portfolio-main > section:not(#home)::after { left: 1.3rem; }
-  .portfolio-main > section:not(#home) > .relative.z-10 { width: calc(100% - 3.1rem); margin-left: 2.2rem; margin-right: .9rem; padding-left: .7rem; padding-right: .2rem; }
+  .portfolio-main > section:not(#home) > .relative.z-10 { width: calc(100% - 3.1rem); max-width: none; margin-left: 2.2rem; margin-right: .9rem; padding-left: .7rem; padding-right: .2rem; }
   .portfolio-main > section:not(#home) > .relative.z-10 > .text-center { margin-bottom: 2.3rem; }
   .hero-page { min-height: auto; padding: 120px 1.4rem 76px; }
   .hero-layout { grid-template-columns: minmax(0, 1fr); gap: 3rem; width: min(100%, 36rem); }

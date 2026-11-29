@@ -38,7 +38,7 @@ const CONTACT_INFO = [
     icon: MapPin,
     label: 'Location',
     value: 'Faisal, Giza, Egypt',
-    href: 'https://maps.google.com/?q=Faisal,Giza,Egypt',
+    href: 'https://share.google/CTwxQgz5LLiHyrWhB',
     color: 'text-amber-500',
     bg: 'bg-amber-500/10',
   },
@@ -54,7 +54,7 @@ const SOCIAL_LINKS = [
   {
     icon: LinkedInIcon,
     label: 'LinkedIn',
-    href: 'https://www.linkedin.com/in/ahmed-kamal-474670386/',
+    href: 'https://www.linkedin.com/in/ahmed-kamal-182814386/',
     color: 'hover:text-blue-400',
   },
 ];

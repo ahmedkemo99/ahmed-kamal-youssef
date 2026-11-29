@@ -5,7 +5,7 @@ import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 import ProfileImage from '../assets/focus.webp';
 
 const SOCIALS = [
-  { icon: GitHubIcon, href: 'https://github.com/ahmedkamal88', label: 'GitHub' },
+  { icon: GitHubIcon, href: 'https://github.com/ahmedkemo99', label: 'GitHub' },
   { icon: LinkedInIcon, href: 'https://www.linkedin.com/in/ahmed-kamal-182814386/', label: 'LinkedIn' },
   { icon: Mail, href: 'mailto:a.kemo2362003@gmail.com', label: 'Email' },
 ];

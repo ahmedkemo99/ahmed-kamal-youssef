@@ -48,7 +48,7 @@ const SOCIAL_LINKS = [
   {
     icon: GitHubIcon,
     label: 'GitHub',
-    href: 'https://github.com/ahmedkamal88',
+    href: 'https://github.com/ahmedkemo99',
     color: 'hover:text-stone-200',
   },
   {

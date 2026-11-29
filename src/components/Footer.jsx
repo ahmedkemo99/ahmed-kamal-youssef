@@ -15,7 +15,7 @@ const NAV_LINKS = [
 ];
 
 const SOCIALS = [
-  { icon: GitHubIcon,   href: 'https://github.com/ahmedkamal88',                          label: 'GitHub'   },
+  { icon: GitHubIcon,   href: 'https://github.com/ahmedkemo99',                           label: 'GitHub'   },
   { icon: LinkedInIcon, href: 'https://www.linkedin.com/in/ahmed-kamal-182814386/',       label: 'LinkedIn' },
   { icon: Mail,         href: 'mailto:a.kemo2362003@gmail.com',                           label: 'Email'    },
 ];
@@ -92,7 +92,7 @@ export default function Footer() {
                 { label: 'Email',    value: 'a.kemo2362003@gmail.com', href: 'mailto:a.kemo2362003@gmail.com' },
                 { label: 'Phone',    value: '+20 102 413 0996',         href: 'tel:+201024130996'              },
                 { label: 'Location', value: 'Faisal, Giza, Egypt',      href: null                             },
-                { label: 'GitHub',   value: 'github.com/ahmedkamal88',  href: 'https://github.com/ahmedkamal88'},
+                { label: 'GitHub',   value: 'github.com/ahmedkemo99',   href: 'https://github.com/ahmedkemo99'},
               ].map(({ label, value, href }) =>
                 href ? (
                   <a key={label} href={href} target={href.startsWith('http') ? '_blank' : undefined} rel="noopener noreferrer" className="block group">

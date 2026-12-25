@@ -10,12 +10,12 @@ const SOCIALS = [
   { icon: Mail, href: 'mailto:a.kemo2362003@gmail.com', label: 'Email' },
 ];
 const CHIPS = [
-  { id: 'projects', label: 'مشاريعي' },
-  { id: 'skills', label: 'مهاراتي' },
-  { id: 'experience', label: 'خبرتي' },
-  { id: 'certifications', label: 'شهاداتي' },
-  { id: 'about', label: 'عني' },
-  { id: 'services', label: 'خدماتي' },
+  { id: 'projects', label: 'My Projects' },
+  { id: 'skills', label: 'My Skills' },
+  { id: 'experience', label: 'My Experience' },
+  { id: 'certifications', label: 'My Certificates' },
+  { id: 'about', label: 'About Me' },
+  { id: 'services', label: 'My Services' },
 ];
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
@@ -27,7 +27,7 @@ export default function Hero() {
           <p className="tape-label">AHMED KAMAL ★ PORTFOLIO</p>
           <h1 className="hero-title">Ahmed Kamal<span className="hero-title-mark">Youssef</span></h1>
           <p className="hero-role">AI Engineer &amp; Full Stack Developer</p>
-          <p className="hero-answer" dir="rtl">أنا أحمد كمال يوسف — AI Engineer &amp; Full Stack Developer. ببني تطبيقات ويب قابلة للتوسع، وواجهات واضحة، وأنظمة Embedded / IoT بتربط السوفتوير بالعالم الحقيقي.</p>
+          <p className="hero-answer">I am Ahmed Kamal Youssef — AI Engineer &amp; Full Stack Developer. I build scalable web applications, clear interfaces, and Embedded / IoT systems that connect software with the physical world.</p>
           <div className="hero-meta">
             <span className="sticker sticker-yellow"><span className="dot" />Available for opportunities</span>
             <span className="sticker"><MapPin size={14} /> Faisal, Giza, Egypt</span>
@@ -41,7 +41,7 @@ export default function Hero() {
             <a className="btn-primary" href="/AHMED_KAMAL_YOUSSEF_CV.pdf" download="Ahmed_Kamal_Youssef_CV.pdf"><Download size={16} /> Download CV</a>
             <a className="btn-secondary" href="mailto:a.kemo2362003@gmail.com"><Mail size={16} /> Email me</a>
           </div>
-          <div className="prompt-chips" dir="rtl" aria-label="أقسام الموقع">
+          <div className="prompt-chips" aria-label="Site sections">
             {CHIPS.map((chip) => <button key={chip.id} className="prompt-chip" onClick={() => scrollTo(chip.id)}>{chip.label}</button>)}
           </div>
         </motion.div>

@@ -3,48 +3,29 @@ import { Sun, Moon } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('dark'); // Default to dark mode for premium feel
+  const [theme, setTheme] = useState('light'); // Light is the primary theme
 
   useEffect(() => {
-    // Check local storage or preference
-    const savedTheme = localStorage.getItem('theme');
-    const activeTheme = savedTheme || 'dark';
-    
+    const activeTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
     setTheme(activeTheme);
-    if (activeTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', activeTheme === 'dark');
   }, []);
 
   const toggleTheme = () => {
     const nextTheme = theme === 'dark' ? 'light' : 'dark';
     setTheme(nextTheme);
     localStorage.setItem('theme', nextTheme);
-    
-    if (nextTheme === 'dark') {
-      document.documentElement.classList.add('dark');
-    } else {
-      document.documentElement.classList.remove('dark');
-    }
+    document.documentElement.classList.toggle('dark', nextTheme === 'dark');
   };
 
   return (
     <motion.button
       onClick={toggleTheme}
-      whileHover={{ scale: 1.05 }}
-      whileTap={{ scale: 0.95 }}
+      whileTap={{ scale: 0.92 }}
       className="theme-toggle"
-      aria-label="Toggle theme"
+      aria-label={theme === 'dark' ? 'Switch to light mode' : 'Switch to dark mode'}
     >
-      <motion.div
-        initial={false}
-        animate={{ rotate: theme === 'dark' ? 180 : 0 }}
-        transition={{ duration: 0.3 }}
-      >
-        {theme === 'dark' ? <Sun size={18} /> : <Moon size={18} />}
-      </motion.div>
+      {theme === 'dark' ? <Sun size={17} /> : <Moon size={17} />}
     </motion.button>
   );
 }

@@ -1,4 +1,3 @@
-import ScrollProgressBar from './components/ScrollProgressBar';
 import BackToTop from './components/BackToTop';
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
@@ -9,15 +8,12 @@ import Projects from './components/Projects';
 import Services from './components/Services';
 import Certifications from './components/Certifications';
 import Footer from './components/Footer';
-import StatusBar from './components/StatusBar';
 
 export default function App() {
   return (
     <div className="portfolio-site">
-      <ScrollProgressBar />
       <Navbar />
-
-      <main className="portfolio-main">
+      <main>
         <Hero />
         <About />
         <Skills />
@@ -26,10 +22,8 @@ export default function App() {
         <Services />
         <Certifications />
       </main>
-
       <Footer />
       <BackToTop />
-      <StatusBar />
     </div>
   );
 }

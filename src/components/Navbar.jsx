@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ArrowUpRight, Menu, X } from 'lucide-react';
+import { ChevronRight, Menu, X } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
@@ -18,7 +18,8 @@ export default function Navbar() {
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 24);
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
@@ -34,7 +35,6 @@ export default function Navbar() {
       observer.observe(section);
       return observer;
     }).filter(Boolean);
-
     return () => observers.forEach((observer) => observer.disconnect());
   }, []);
 
@@ -54,39 +54,35 @@ export default function Navbar() {
       <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
         <nav className="site-nav-inner" aria-label="Main navigation">
           <button className="site-brand" onClick={() => scrollTo('home')} aria-label="Ahmed Kamal Youssef, home">
-            <span className="site-brand-mark">AK<span>_</span></span>
-            <span className="site-brand-name">AHMED KAMAL<small>ENGINEERING BLUEPRINT</small></span>
+            Ahmed Kamal<span>.</span>
           </button>
 
           <div className="site-nav-links">
-            {NAV_LINKS.map((link, index) => (
+            {NAV_LINKS.map((link) => (
               <button
                 key={link.id}
                 onClick={() => scrollTo(link.id)}
                 className={active === link.id ? 'is-active' : ''}
                 aria-current={active === link.id ? 'location' : undefined}
               >
-                <span>{String(index + 1).padStart(2, '0')}</span>{link.label}
+                {link.label}
               </button>
             ))}
           </div>
 
           <div className="nav-actions">
             <ThemeToggle />
-            <a className="nav-contact" href="mailto:a.kemo2362003@gmail.com">
-              Contact <ArrowUpRight size={14} />
-            </a>
+            <a className="nav-contact" href="mailto:a.kemo2362003@gmail.com">Contact</a>
+            <button
+              className="nav-menu-toggle"
+              onClick={() => setMobileOpen((open) => !open)}
+              aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
+              aria-expanded={mobileOpen}
+              aria-controls="mobile-navigation"
+            >
+              {mobileOpen ? <X size={20} /> : <Menu size={20} />}
+            </button>
           </div>
-
-          <button
-            className="nav-menu-toggle"
-            onClick={() => setMobileOpen((open) => !open)}
-            aria-label={mobileOpen ? 'Close navigation menu' : 'Open navigation menu'}
-            aria-expanded={mobileOpen}
-            aria-controls="mobile-navigation"
-          >
-            {mobileOpen ? <X size={20} /> : <Menu size={20} />}
-          </button>
         </nav>
       </header>
 
@@ -102,16 +98,21 @@ export default function Navbar() {
               id="mobile-navigation"
               aria-label="Mobile navigation"
               className="mobile-nav-panel"
-              initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 28 }}
-              transition={{ duration: 0.22, ease: 'easeOut' }}
+              initial={{ opacity: 0, y: -12, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -12, scale: 0.98 }}
+              transition={{ duration: 0.25, ease: 'easeOut' }}
             >
-              <div className="mobile-nav-heading"><span>SHEETS</span><span>SHEET 01—06</span></div>
-              {NAV_LINKS.map((link, index) => (
-                <button key={link.id} onClick={() => scrollTo(link.id)} className={active === link.id ? 'is-active' : ''}>
-                  <span>{String(index + 1).padStart(2, '0')}</span>{link.label}<ArrowUpRight size={15} />
+              {NAV_LINKS.map((link) => (
+                <button
+                  key={link.id}
+                  onClick={() => scrollTo(link.id)}
+                  className={active === link.id ? 'is-active' : ''}
+                >
+                  {link.label}<ChevronRight size={16} />
                 </button>
               ))}
-              <a className="mobile-nav-contact" href="mailto:a.kemo2362003@gmail.com">Contact Ahmed <ArrowUpRight size={15} /></a>
+              <a className="mobile-nav-contact" href="mailto:a.kemo2362003@gmail.com">Contact Ahmed</a>
             </motion.nav>
           </>
         )}

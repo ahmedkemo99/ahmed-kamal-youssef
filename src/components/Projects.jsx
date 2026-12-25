@@ -1,14 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Cpu, Globe, ArrowUpRight } from 'lucide-react';
+import { Cpu, Globe, ChevronRight } from 'lucide-react';
 import { GitHubIcon } from './SocialIcons';
-import Tilt from './Tilt';
 import Modal from './Modal';
 
 const PROJECTS = [
   {
     id: 2,
-    code: 'DWG.01',
     title: 'Travel Agency Website',
     categoryLabel: 'Frontend Web App',
     icon: Globe,
@@ -28,7 +26,6 @@ const PROJECTS = [
   },
   {
     id: 4,
-    code: 'DWG.02',
     title: 'Real Estate House Price Prediction',
     categoryLabel: 'Machine Learning',
     icon: Cpu,
@@ -44,55 +41,51 @@ export default function Projects() {
   const [selected, setSelected] = useState(null);
 
   return (
-    <section id="projects" className="deploy-section">
-      <div className="deploy-inner">
-        <div className="module-header">
-          <p className="module-code">SHEET 04 — SELECTED WORK</p>
+    <section id="projects" className="section">
+      <div className="wrap">
+        <div className="section-head">
+          <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
-          <p className="module-sub">Two finished builds, drawn to spec. Open a sheet for the full specification, or jump straight to the source code.</p>
+          <p className="section-sub">
+            Two finished builds. Open a project for the full details,
+            or jump straight to the source code.
+          </p>
         </div>
 
-        <div className="deploy-grid">
+        <div className="projects-grid">
           {PROJECTS.map((project, i) => {
             const Icon = project.icon;
             return (
-              <motion.div
+              <motion.article
                 key={project.id}
-                initial={{ opacity: 0, y: 28, rotateX: 8 }}
-                whileInView={{ opacity: 1, y: 0, rotateX: 0 }}
+                className="card project-card"
+                onClick={() => setSelected(project)}
+                initial={{ opacity: 0, y: 36 }}
+                whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.45, delay: i * 0.1 }}
-                className="project-tilt-wrap"
+                transition={{ duration: 0.8, delay: i * 0.12, ease: [0.22, 0.61, 0.36, 1] }}
               >
-                <Tilt max={6} lift={12} onClick={() => setSelected(project)} className="deploy-card group">
-                  <div className="deploy-bar depth-3">
-                    <span>{project.code}</span>
-                    <span className="deploy-status">● COMPLETE</span>
-                  </div>
-                  <div className="deploy-icon depth-2"><Icon size={30} /></div>
-                  <div className="deploy-body depth-1">
-                    <span className="deploy-cat">{project.categoryLabel}</span>
-                    <h3>{project.title}</h3>
-                    <p>{project.description}</p>
-                    <div className="deploy-tech">
-                      {project.tech.slice(0, 4).map((t) => <span key={t}>{t}</span>)}
-                      {project.tech.length > 4 && <span>+{project.tech.length - 4}</span>}
-                    </div>
-                    <div className="deploy-actions">
-                      <a
-                        href={project.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
-                        className="deploy-github"
-                      >
-                        <GitHubIcon size={15} /> GitHub <ArrowUpRight size={13} />
-                      </a>
-                      <span className="deploy-open">view_spec →</span>
-                    </div>
-                  </div>
-                </Tilt>
-              </motion.div>
+                <div className="icon-badge"><Icon size={26} /></div>
+                <p className="project-cat">{project.categoryLabel}</p>
+                <h3>{project.title}</h3>
+                <p>{project.description}</p>
+                <div className="project-tech">
+                  {project.tech.slice(0, 4).map((t) => <span key={t} className="chip">{t}</span>)}
+                  {project.tech.length > 4 && <span className="chip">+{project.tech.length - 4}</span>}
+                </div>
+                <div className="project-actions">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    onClick={(e) => e.stopPropagation()}
+                    className="project-github"
+                  >
+                    <GitHubIcon size={16} /> GitHub <ChevronRight size={15} />
+                  </a>
+                  <span className="project-open">View details</span>
+                </div>
+              </motion.article>
             );
           })}
         </div>
@@ -101,25 +94,22 @@ export default function Projects() {
       <AnimatePresence>
         {selected && (
           <Modal onClose={() => setSelected(null)} label={selected.title}>
-            <div className="deploy-modal-bar">
-              <span>{selected.code} // {selected.categoryLabel.toUpperCase()}</span>
-              <span className="deploy-status">● COMPLETE</span>
-            </div>
-            <div className="modal-scroll deploy-modal-body">
+            <div className="modal-scroll">
+              <p className="modal-cat">{selected.categoryLabel}</p>
               <h3>{selected.title}</h3>
-              <h4>01 / Overview</h4>
+              <h4>Overview</h4>
               <p>{selected.longDescription}</p>
-              <h4>02 / Key Features</h4>
-              <ul>
-                {selected.features.map((f) => <li key={f}><span>▸</span>{f}</li>)}
+              <h4>Key Features</h4>
+              <ul className="modal-features">
+                {selected.features.map((f) => <li key={f}>{f}</li>)}
               </ul>
-              <h4>03 / Technologies</h4>
-              <div className="deploy-tech">
-                {selected.tech.map((tech) => <span key={tech}>{tech}</span>)}
+              <h4>Technologies</h4>
+              <div className="project-tech" style={{ marginTop: 0 }}>
+                {selected.tech.map((tech) => <span key={tech} className="chip">{tech}</span>)}
               </div>
-              <div className="deploy-modal-foot">
-                <a href={selected.github} target="_blank" rel="noopener noreferrer" className="deploy-github is-solid">
-                  <GitHubIcon size={16} /> Source Code
+              <div className="modal-foot">
+                <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                  <GitHubIcon size={17} /> Source Code
                 </a>
               </div>
             </div>

@@ -60,7 +60,6 @@ export default function Skills() {
     <section id="skills" className="section">
       <div className="wrap">
         <div className="section-head">
-          <div className="msg-row msg-row-user"><div className="msg-user" dir="rtl">إيه مهاراتك؟</div></div>
           <p className="section-eyebrow">My Skills</p>
           <h2>Technical Expertise</h2>
         </div>

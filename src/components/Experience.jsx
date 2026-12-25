@@ -57,7 +57,6 @@ export default function Experience() {
     <section id="experience" className="section alt">
       <div className="wrap">
         <div className="section-head">
-          <div className="msg-row msg-row-user"><div className="msg-user" dir="rtl">إيه خبرتك؟</div></div>
           <p className="section-eyebrow">Work History</p>
           <h2>Professional Experience</h2>
         </div>

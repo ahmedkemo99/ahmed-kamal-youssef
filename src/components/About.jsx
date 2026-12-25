@@ -42,7 +42,6 @@ export default function About() {
     <section id="about" className="section alt">
       <div className="wrap">
         <div className="section-head">
-          <div className="msg-row msg-row-user"><div className="msg-user" dir="rtl">احكيلي عن نفسك</div></div>
           <p className="section-eyebrow">About Me</p>
           <h2>My Journey &amp; Background</h2>
         </div>

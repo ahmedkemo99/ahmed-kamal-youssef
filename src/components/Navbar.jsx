@@ -1,6 +1,6 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { ChevronRight, Menu, X, Sparkles } from 'lucide-react';
+import { ChevronRight, Menu, X, Star } from 'lucide-react';
 import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
@@ -54,7 +54,7 @@ export default function Navbar() {
       <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
         <nav className="site-nav-inner" aria-label="Main navigation">
           <button className="site-brand" onClick={() => scrollTo('home')} aria-label="Ahmed Kamal Youssef, home">
-            <span className="chat-logo"><Sparkles size={15} /></span> Ahmed Kamal
+            <span className="chat-logo">AK</span> Ahmed Kamal <Star size={15} fill="currentColor" className="brand-star" />
           </button>
 
           <div className="site-nav-links">

@@ -6,30 +6,6 @@ import Tilt from './Tilt';
 
 const PROJECTS = [
   {
-    id: 1,
-    title: 'Smart Greenhouse System',
-    category: 'embedded',
-    categoryLabel: 'IoT & Embedded Systems',
-    icon: Cpu,
-    gradient: 'from-emerald-600 to-teal-500',
-    glowColor: 'shadow-emerald-500/20',
-    description: 'An Arduino-based smart automation system using DHT11, soil moisture, and water level sensors to automate greenhouse irrigation and ventilation.',
-    longDescription:
-      'A comprehensive hardware-software IoT solution automating environmental control within a greenhouse. Powered by Arduino microcontrollers, the system monitors air temperature, humidity, soil moisture, and water reservoir levels in real-time. It activates water pumps and exhaust fans automatically when parameters exceed thresholds. Includes a plant database with optimal environment ranges for 76 unique plant species.',
-    tech: ['Arduino', 'C/C++', 'DHT11', 'Soil Moisture Sensor', 'Water Level Sensor', 'Proteus'],
-    features: [
-      'Real-time DHT11 temperature & humidity monitoring',
-      'Automatic soil-moisture-triggered irrigation system',
-      'Exhaust-fan ventilation activated on high humidity',
-      'Water level warnings via float switches',
-      'Plant database for 76 species with optimal ranges',
-      'Fully simulated in Proteus before hardware assembly',
-    ],
-    featured: true,
-    github: null,
-    demo: null,
-  },
-  {
     id: 2,
     title: 'Travel Agency Website',
     category: 'web',
@@ -51,30 +27,6 @@ const PROJECTS = [
     ],
     featured: true,
     github: 'https://github.com/ahmedkamal88/travel_3alatoool',
-    demo: 'https://ahmedkamal-myprotfolio.vercel.app/',
-  },
-  {
-    id: 3,
-    title: 'Plant Monitoring Web App',
-    category: 'fullstack',
-    categoryLabel: 'Full Stack Application',
-    icon: Leaf,
-    gradient: 'from-green-600 to-emerald-500',
-    glowColor: 'shadow-green-500/20',
-    description: 'A PHP & ESP32-based web application displaying real-time sensor data and recommending plants suited to the current environment.',
-    longDescription:
-      'This full-stack IoT system uses an ESP32 Wi-Fi microcontroller to push live environmental readings (temperature, light, soil moisture) directly to a cloud-hosted MySQL database. The PHP backend checks incoming sensor data and runs an algorithm that recommends ideal plant species for the current microclimate. An admin dashboard displays real-time graphs and historical tracking data. Includes user authentication for secure access.',
-    tech: ['PHP', 'ESP32', 'MySQL', 'XAMPP', 'Bootstrap 5', 'HTML/CSS', 'JavaScript'],
-    features: [
-      'Wi-Fi ESP32 sensor integration pushing to MySQL',
-      'Real-time dashboard with PHP graph rendering',
-      'Automated microclimate plant recommendation engine',
-      'Historical daily average tracking in database',
-      'User authentication for admin dashboard access',
-      'Responsive Bootstrap 5 interface',
-    ],
-    featured: false,
-    github: null,
     demo: null,
   },
   {
@@ -303,7 +255,7 @@ export default function Projects() {
                   </div>
                 </div>
 
-                {(selected.github || selected.demo) && (
+                {selected.github && (
                   <div className="flex gap-4 pt-4 border-t border-stone-100 dark:border-stone-900">
                     {selected.github && (
                       <a
@@ -314,17 +266,6 @@ export default function Projects() {
                       >
                       <GitHubIcon size={16} />
                         Source Code
-                      </a>
-                    )}
-                    {selected.demo && (
-                      <a
-                        href={selected.demo}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-gradient-to-r from-orange-600 to-amber-500 text-white font-bold text-sm flex items-center gap-2 hover:opacity-90 shadow-md shadow-orange-500/20 transition-all"
-                      >
-                        <ExternalLink size={16} />
-                        Live Demo
                       </a>
                     )}
                   </div>

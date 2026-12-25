@@ -76,6 +76,22 @@ const PROJECTS = [
     github: null,
     demo: null,
   },
+  {
+    id: 4,
+    title: 'Real Estate House Price Prediction',
+    category: 'fullstack',
+    categoryLabel: 'Machine Learning',
+    icon: Cpu,
+    gradient: 'from-blue-600 to-cyan-500',
+    glowColor: 'shadow-blue-500/20',
+    description: 'House price prediction with linear regression implemented in NumPy and scikit-learn, with data cleaning, normalization and model evaluation.',
+    longDescription: 'Predicts house prices from area, bedrooms and location score. Includes missing-value and duplicate handling, MinMax normalization, train/validation/test split, exploratory plots, and R2/MSE evaluation comparing the NumPy normal equation with scikit-learn.',
+    tech: ['Python', 'Pandas', 'NumPy', 'scikit-learn'],
+    features: ['Data cleaning and normalization','Train / validation / test split','NumPy vs scikit-learn comparison','R2 and MSE evaluation'],
+    featured: false,
+    github: 'https://github.com/ahmedkemo99/Real-Estate-House-Price-Prediction',
+    demo: null,
+  },
 ];
 
 const FILTERS = [
@@ -184,6 +200,11 @@ export default function Projects() {
                     <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mb-5 line-clamp-2">
                       {project.description}
                     </p>
+                    {project.github && (
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-2 text-xs font-bold text-stone-700 dark:text-stone-200 mb-4 hover:text-orange-600">
+                        <GitHubIcon size={16} /> GitHub
+                      </a>
+                    )}
                     <div className="flex flex-wrap gap-1.5 mt-auto">
                       {project.tech.slice(0, 3).map((t) => (
                         <span key={t} className="text-[9px] font-bold px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200/50 dark:border-stone-800/50 text-stone-500 dark:text-stone-400 uppercase tracking-wider">

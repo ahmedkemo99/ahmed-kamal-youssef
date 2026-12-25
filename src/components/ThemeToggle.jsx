@@ -8,8 +8,7 @@ export default function ThemeToggle() {
   useEffect(() => {
     // Check local storage or preference
     const savedTheme = localStorage.getItem('theme');
-    const systemTheme = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-    const activeTheme = savedTheme || systemTheme || 'dark';
+    const activeTheme = savedTheme || 'dark';
     
     setTheme(activeTheme);
     if (activeTheme === 'dark') {
@@ -36,7 +35,7 @@ export default function ThemeToggle() {
       onClick={toggleTheme}
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
-      className="p-2.5 rounded-xl border border-stone-200/50 dark:border-stone-800/40 bg-stone-100/50 dark:bg-stone-900/50 text-stone-600 dark:text-stone-300 hover:text-orange-600 dark:hover:text-amber-400 transition-colors shadow-sm cursor-pointer"
+      className="theme-toggle"
       aria-label="Toggle theme"
     >
       <motion.div

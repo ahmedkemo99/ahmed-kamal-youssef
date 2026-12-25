@@ -3,11 +3,11 @@ import { motion } from 'framer-motion';
 import { Image, PenTool, LayoutPanelTop, Component, Palette } from 'lucide-react';
 
 const TOOLS = [
-  { name: 'Adobe Photoshop', icon: Image,         gradient: 'from-blue-600 to-amber-500' },
-  { name: 'Adobe Illustrator', icon: PenTool,      gradient: 'from-orange-500 to-amber-500' },
-  { name: 'Adobe InDesign', icon: LayoutPanelTop,  gradient: 'from-pink-600 to-rose-500' },
-  { name: 'Figma', icon: Component,                gradient: 'from-orange-600 to-stone-600' },
-  { name: 'Canva', icon: Palette,                  gradient: 'from-amber-500 to-teal-500' },
+  { name: 'Adobe Photoshop', icon: Image,         gradient: 'from-cyan-500 via-blue-600 to-violet-600' },
+  { name: 'Adobe Illustrator', icon: PenTool,      gradient: 'from-cyan-500 via-blue-600 to-violet-600' },
+  { name: 'Adobe InDesign', icon: LayoutPanelTop,  gradient: 'from-cyan-500 via-blue-600 to-violet-600' },
+  { name: 'Figma', icon: Component,                gradient: 'from-cyan-500 via-blue-600 to-violet-600' },
+  { name: 'Canva', icon: Palette,                  gradient: 'from-cyan-500 via-blue-600 to-violet-600' },
 ];
 
 export default function DesignTools() {

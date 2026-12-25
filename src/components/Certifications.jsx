@@ -94,17 +94,17 @@ export default function Certifications() {
               <div className="px-1 pt-5">
                 <div className="flex items-start justify-between gap-4">
                   <div>
-                    <h3 className="font-display text-lg font-extrabold text-stone-100">
+                    <h3 className="font-display text-lg font-extrabold text-stone-900 dark:text-white">
                       {certificate.title}
                     </h3>
-                    <p className="mt-1 text-sm text-stone-400">{certificate.issuer}</p>
+                    <p className="mt-1 text-sm text-stone-500 dark:text-stone-400">{certificate.issuer}</p>
                   </div>
                   <span className="flex shrink-0 items-center gap-1.5 rounded-full border border-orange-400/20 bg-orange-400/10 px-2.5 py-1 text-[10px] font-bold uppercase tracking-wide text-orange-300">
                     <Award size={12} /> Course
                   </span>
                 </div>
 
-                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone-400">
+                <div className="mt-4 flex flex-wrap items-center gap-x-4 gap-y-2 text-xs text-stone-500 dark:text-stone-400">
                   <span className="inline-flex items-center gap-1.5">
                     <Clock size={13} className="text-amber-300" />
                     {certificate.date}

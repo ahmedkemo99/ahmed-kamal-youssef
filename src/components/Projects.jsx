@@ -1,8 +1,9 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExternalLink, X, BadgeCheck, Cpu, Globe, Leaf } from 'lucide-react';
+import { BadgeCheck, Cpu, Globe } from 'lucide-react';
 import { GitHubIcon } from './SocialIcons';
 import Tilt from './Tilt';
+import Modal from './Modal';
 
 const PROJECTS = [
   {
@@ -11,8 +12,8 @@ const PROJECTS = [
     category: 'web',
     categoryLabel: 'Frontend Web App',
     icon: Globe,
-    gradient: 'from-orange-600 to-amber-500',
-    glowColor: 'shadow-orange-500/20',
+    gradient: 'from-cyan-500 via-blue-600 to-violet-600',
+    glowColor: 'shadow-cyan-500/25',
     description: 'A fully responsive travel booking portal built with React and Vite, featuring multi-page routing, form validation, and modern UI.',
     longDescription:
       'A premium client-facing travel booking interface designed with modern aesthetics and fast performance. Built on React and Vite for blazing-fast load times, it supports multi-page routing via React Router DOM. Features include interactive destination browsing, a booking form with client-side validation (email, date, contact), responsive layout for all screen sizes, and custom animations.',
@@ -35,7 +36,7 @@ const PROJECTS = [
     category: 'fullstack',
     categoryLabel: 'Machine Learning',
     icon: Cpu,
-    gradient: 'from-blue-600 to-cyan-500',
+    gradient: 'from-violet-600 via-blue-600 to-cyan-500',
     glowColor: 'shadow-blue-500/20',
     description: 'House price prediction with linear regression implemented in NumPy and scikit-learn, with data cleaning, normalization and model evaluation.',
     longDescription: 'Predicts house prices from area, bedrooms and location score. Includes missing-value and duplicate handling, MinMax normalization, train/validation/test split, exploratory plots, and R2/MSE evaluation comparing the NumPy normal equation with scikit-learn.',
@@ -51,28 +52,12 @@ const FILTERS = [
   { id: 'all',      label: 'All Projects' },
   { id: 'web',      label: 'Web'          },
   { id: 'fullstack',label: 'Full Stack'   },
-  { id: 'embedded', label: 'Embedded'     },
 ];
 
 export default function Projects() {
   const [filter, setFilter]       = useState('all');
   const [selected, setSelected]   = useState(null);
 
-  useEffect(() => {
-    if (!selected) return;
-    const prevOverflow = document.body.style.overflow;
-    const prevPadding = document.body.style.paddingRight;
-    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
-    document.body.style.overflow = 'hidden';
-    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
-    const onKey = (e) => { if (e.key === 'Escape') setSelected(null); };
-    window.addEventListener('keydown', onKey);
-    return () => {
-      document.body.style.overflow = prevOverflow;
-      document.body.style.paddingRight = prevPadding;
-      window.removeEventListener('keydown', onKey);
-    };
-  }, [selected]);
 
   const filtered = filter === 'all'
     ? PROJECTS
@@ -118,7 +103,7 @@ export default function Projects() {
         </div>
 
         {/* Cards grid */}
-        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-5xl mx-auto">
           <AnimatePresence mode="popLayout">
             {filtered.map((project) => {
               const Icon = project.icon;
@@ -199,96 +184,52 @@ export default function Projects() {
         </motion.div>
       </div>
 
-      {/* ── Detail Modal ── */}
+      {/* ── Detail Modal (portaled above navbar) ── */}
       <AnimatePresence>
         {selected && (
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            className="fixed inset-0 z-[60] bg-stone-950/80 backdrop-blur-md flex items-center justify-center p-4 sm:p-6"
-          >
-            <motion.div
-              initial={{ scale: 0.95, y: 20, opacity: 0 }}
-              animate={{ scale: 1, y: 0, opacity: 1 }}
-              exit={{ scale: 0.95, y: 20, opacity: 0 }}
-              transition={{ type: 'spring', stiffness: 300, damping: 30 }}
-              onClick={(e) => e.stopPropagation()}
-              className="bg-white dark:bg-[#0a0a12] border border-stone-200 dark:border-stone-800 rounded-[2.5rem] overflow-hidden max-w-2xl w-full max-h-[90vh] flex flex-col shadow-2xl"
-            >
-              {/* Modal hero */}
-              <div className={`relative h-48 flex-shrink-0 bg-gradient-to-br ${selected.gradient} flex items-center justify-center overflow-hidden`}>
-                {React.createElement(selected.icon, { size: 80, className: 'text-white/20 absolute' })}
-                <div className="relative z-10 w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/20 flex items-center justify-center">
-                  {React.createElement(selected.icon, { size: 32, className: 'text-white' })}
-                </div>
-                <button
-                  onClick={() => setSelected(null)}
-                  className="absolute top-4 right-4 w-9 h-9 rounded-full bg-black/30 border border-white/10 text-white flex items-center justify-center hover:bg-black/50 transition-colors cursor-pointer"
-                  aria-label="Close"
-                >
-                  <X size={18} />
-                </button>
+          <Modal onClose={() => setSelected(null)} label={selected.title}>
+            <div className={`relative h-44 sm:h-52 flex-shrink-0 bg-gradient-to-br ${selected.gradient} flex items-center justify-center overflow-hidden`}>
+              {React.createElement(selected.icon, { size: 110, className: 'text-white/15 absolute' })}
+              <div className="relative z-10 w-16 h-16 rounded-2xl bg-white/20 backdrop-blur-sm border border-white/25 flex items-center justify-center shadow-xl">
+                {React.createElement(selected.icon, { size: 32, className: 'text-white' })}
               </div>
-
-              {/* Scrollable content */}
-              <div className="p-6 sm:p-8 overflow-y-auto overscroll-contain space-y-6 flex-grow">
-                <div>
-                  <span className="text-[10px] font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">
-                    {selected.categoryLabel}
-                  </span>
-                  <h3 className="text-2xl font-black font-display text-stone-900 dark:text-white mt-1">
-                    {selected.title}
-                  </h3>
-                </div>
-
-                <div>
-                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-2">Overview</h4>
-                  <p className="text-sm text-stone-600 dark:text-stone-400 leading-relaxed">{selected.longDescription}</p>
-                </div>
-
-                <div>
-                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-3">Key Features</h4>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                    {selected.features.map((f) => (
-                      <li key={f} className="flex items-start gap-2 text-sm text-stone-600 dark:text-stone-400">
-                        <span className="w-1.5 h-1.5 rounded-full bg-orange-500 mt-1.5 flex-shrink-0" />
-                        {f}
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-
-                <div>
-                  <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-3">Technologies</h4>
-                  <div className="flex flex-wrap gap-2">
-                    {selected.tech.map((t) => (
-                      <span key={t} className="text-[10px] font-bold px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200/50 dark:border-stone-800/50 text-stone-600 dark:text-stone-400 uppercase tracking-wider">
-                        {t}
-                      </span>
-                    ))}
-                  </div>
-                </div>
-
-                {selected.github && (
-                  <div className="flex gap-4 pt-4 border-t border-stone-100 dark:border-stone-900">
-                    {selected.github && (
-                      <a
-                        href={selected.github}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="px-5 py-2.5 rounded-xl bg-stone-900 hover:bg-stone-800 dark:bg-stone-800 dark:hover:bg-stone-700 text-white font-bold text-sm flex items-center gap-2 transition-colors border border-stone-700"
-                      >
-                      <GitHubIcon size={16} />
-                        Source Code
-                      </a>
-                    )}
-                  </div>
-                )}
+            </div>
+            <div className="modal-scroll p-6 sm:p-8 space-y-6">
+              <div>
+                <span className="text-[10px] font-extrabold uppercase tracking-widest text-cyan-600 dark:text-cyan-400">{selected.categoryLabel}</span>
+                <h3 className="text-2xl font-black font-display text-stone-900 dark:text-white mt-1">{selected.title}</h3>
               </div>
-            </motion.div>
-          </motion.div>
+              <div>
+                <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-2">Overview</h4>
+                <p className="text-sm text-stone-600 dark:text-stone-300 leading-relaxed">{selected.longDescription}</p>
+              </div>
+              <div>
+                <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-3">Key Features</h4>
+                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                  {selected.features.map((f) => (
+                    <li key={f} className="flex items-start gap-2 text-sm text-stone-600 dark:text-stone-300">
+                      <span className="w-1.5 h-1.5 rounded-full bg-cyan-500 mt-1.5 flex-shrink-0" />{f}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+              <div>
+                <h4 className="text-[10px] font-extrabold tracking-widest uppercase text-stone-400 mb-3">Technologies</h4>
+                <div className="flex flex-wrap gap-2">
+                  {selected.tech.map((tech) => (
+                    <span key={tech} className="text-[10px] font-bold px-3 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200/60 dark:border-stone-800/60 text-stone-600 dark:text-stone-300 uppercase tracking-wider">{tech}</span>
+                  ))}
+                </div>
+              </div>
+              {selected.github && (
+                <div className="pt-4 border-t border-stone-200/60 dark:border-stone-800/60">
+                  <a href={selected.github} target="_blank" rel="noopener noreferrer" className="inline-flex px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-500 via-blue-600 to-violet-600 text-white font-bold text-sm items-center gap-2 shadow-lg shadow-blue-500/30 hover:brightness-110 transition">
+                    <GitHubIcon size={16} /> Source Code
+                  </a>
+                </div>
+              )}
+            </div>
+          </Modal>
         )}
       </AnimatePresence>
     </section>

@@ -9,8 +9,8 @@ const EXPERIENCE = [
     type: 'Teaching',
     duration: 'Present',
     mode: 'Offline & Online',
-    color: 'from-orange-500 to-stone-500',
-    dotColor: 'bg-orange-500',
+    color: 'from-cyan-500 to-blue-600',
+    dotColor: 'bg-cyan-500',
     responsibilities: [
       'Teaching Frontend Development fundamentals and advanced concepts.',
       'Delivering both offline and online sessions for students.',
@@ -23,8 +23,8 @@ const EXPERIENCE = [
     type: 'Internship',
     duration: '1 Month',
     mode: 'AI Training Track',
-    color: 'from-orange-500 to-amber-500',
-    dotColor: 'bg-orange-500',
+    color: 'from-blue-600 to-violet-600',
+    dotColor: 'bg-cyan-500',
     responsibilities: [
       'Completed an 80-hour Artificial Intelligence training track and earned a 95% score.',
       'Completed the HCIA-AI V4.0 course through Huawei ICT Academy.',
@@ -37,8 +37,8 @@ const EXPERIENCE = [
     type: 'Contract',
     duration: 'Contract',
     mode: 'On-site',
-    color: 'from-emerald-500 to-teal-500',
-    dotColor: 'bg-emerald-500',
+    color: 'from-cyan-500 to-violet-500',
+    dotColor: 'bg-blue-500',
     responsibilities: [
       'Developed web-based catalog solutions for a retail electronics vendor.',
       'Built real-time admin dashboards to manage product inventory and transactions.',
@@ -51,8 +51,8 @@ const EXPERIENCE = [
     type: 'Internship',
     duration: 'Internship',
     mode: 'On-site',
-    color: 'from-rose-500 to-pink-500',
-    dotColor: 'bg-rose-500',
+    color: 'from-violet-600 to-cyan-500',
+    dotColor: 'bg-violet-500',
     responsibilities: [
       'Trained in Arduino and ESP32 IoT architecture and breadboard programming.',
       'Designed circuit layouts and wired sensors for automated response systems.',
@@ -123,7 +123,7 @@ export default function Experience() {
                         <div className="flex flex-wrap justify-between items-start gap-3 mb-5">
                           <div>
                             <div className="flex items-center gap-2 mb-1.5">
-                              <div className="w-7 h-7 rounded-lg bg-orange-500/10 flex items-center justify-center text-orange-500">
+                              <div className="w-7 h-7 rounded-lg bg-cyan-500/10 flex items-center justify-center text-orange-500">
                                 <Briefcase size={14} />
                               </div>
                               <span className="text-[10px] font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">

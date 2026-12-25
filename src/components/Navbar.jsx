@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUpRight, Menu, X } from 'lucide-react';
+import ThemeToggle from './ThemeToggle';
 
 const NAV_LINKS = [
   { id: 'about', label: 'About' },
@@ -71,9 +72,12 @@ export default function Navbar() {
             ))}
           </div>
 
-          <button className="nav-contact" onClick={() => scrollTo('contact')}>
-            Contact <ArrowUpRight size={14} />
-          </button>
+          <div className="nav-actions">
+            <ThemeToggle />
+            <button className="nav-contact" onClick={() => scrollTo('contact')}>
+              Contact <ArrowUpRight size={14} />
+            </button>
+          </div>
 
           <button
             className="nav-menu-toggle"

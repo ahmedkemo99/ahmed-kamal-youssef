@@ -18,15 +18,6 @@ const BOOT_LINES = [
   '> status: ONLINE — available for opportunities',
 ];
 
-const MODULES = [
-  { id: 'about', code: 'MOD.01', label: 'About' },
-  { id: 'skills', code: 'MOD.02', label: 'Skills' },
-  { id: 'experience', code: 'MOD.03', label: 'Experience' },
-  { id: 'projects', code: 'MOD.04', label: 'Deployments' },
-  { id: 'services', code: 'MOD.05', label: 'Services' },
-  { id: 'certifications', code: 'MOD.06', label: 'Certificates' },
-];
-
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 function useBootTyping() {
@@ -162,14 +153,6 @@ export default function Hero() {
           </Tilt>
         </motion.div>
       </div>
-
-      <nav className="module-strip" aria-label="Portfolio modules">
-        {MODULES.map((m) => (
-          <button key={m.id} onClick={() => scrollTo(m.id)}>
-            <span>{m.code}</span>{m.label}
-          </button>
-        ))}
-      </nav>
     </section>
   );
 }

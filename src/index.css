@@ -226,11 +226,6 @@ section:not(#home) button:hover, section:not(#home) a[class*="bg-gradient"]:hove
 .feed-telemetry dd { color: var(--ink); font: 700 .72rem/1 var(--font-display); letter-spacing: .05em; }
 .feed-telemetry dd.is-online { color: var(--phos); }
 
-.module-strip { position: relative; z-index: 2; width: min(100%,78rem); margin: 3rem auto 0; display: grid; grid-template-columns: repeat(5,1fr); border: 1px solid var(--line); background: var(--panel); backdrop-filter: blur(10px); }
-.module-strip button { display: grid; gap: .35rem; justify-items: start; padding: .9rem 1rem; border: 0; border-right: 1px solid var(--line); background: transparent; color: var(--ink); font: 700 .78rem/1 var(--font-display); cursor: pointer; text-align: left; transition: background .15s ease, color .15s ease; }
-.module-strip button:last-child { border-right: 0; }
-.module-strip button span { color: var(--phos); font-size: .56rem; letter-spacing: .16em; }
-.module-strip button:hover { background: var(--phos-soft); color: var(--phos); }
 
 /* ── Deployments (projects) ── */
 .deploy-section { background: transparent !important; }
@@ -300,9 +295,6 @@ section:not(#home) button:hover, section:not(#home) a[class*="bg-gradient"]:hove
   .hero-page { min-height: auto; padding: 96px 1.3rem 36px; }
   .hero-layout { grid-template-columns: minmax(0,1fr); gap: 2.6rem; width: min(100%,37rem); }
   .hero-visual { width: min(92%,370px); justify-self: center; }
-  .module-strip { grid-template-columns: repeat(2,1fr); width: min(100%,37rem); }
-  .module-strip button { border-bottom: 1px solid var(--line); }
-  .module-strip button:last-child { grid-column: span 2; border-bottom: 0; }
   .deploy-grid { grid-template-columns: 1fr; }
   .depth-1, .depth-2, .depth-3 { transform: none; }
 }

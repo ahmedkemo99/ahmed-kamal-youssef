@@ -411,3 +411,77 @@ section:not(#home) .group.glass:hover { border-color: rgba(217,102,75,.48) !impo
   .hero-page::after { box-shadow: none; }
   .hero-visual, .site-nav, .hero-socials a { transition: none; }
 }
+
+/* ===== 3D professional layer (2026-12-25) ===== */
+.tilt-card { position: relative; will-change: transform; }
+.tilt-shine {
+  position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.16), transparent 45%);
+  opacity: 0; transition: opacity .35s ease;
+}
+.tilt-card:hover .tilt-shine { opacity: 1; }
+.depth-1 { transform: translateZ(24px); }
+.depth-2 { transform: translateZ(38px); }
+.depth-3 { transform: translateZ(56px); }
+
+/* Hero atmosphere */
+.hero-page {
+  background:
+    radial-gradient(900px 520px at 85% 18%, rgba(217,102,75,.20), transparent 60%),
+    radial-gradient(760px 480px at 8% 88%, rgba(228,193,127,.12), transparent 60%),
+    radial-gradient(600px 600px at 55% 110%, rgba(90,70,160,.10), transparent 65%),
+    #0d0d0c;
+}
+.hero-orb { position: absolute; border-radius: 50%; filter: blur(46px); pointer-events: none; z-index: 0; }
+.hero-orb-a { width: 380px; height: 380px; top: -90px; right: 6%; background: rgba(217,102,75,.28); animation: orb-drift 11s ease-in-out infinite alternate; }
+.hero-orb-b { width: 300px; height: 300px; bottom: -70px; left: 3%; background: rgba(228,193,127,.18); animation: orb-drift 14s ease-in-out infinite alternate-reverse; }
+.hero-orb-c { width: 220px; height: 220px; top: 42%; left: 46%; background: rgba(110,90,200,.14); animation: orb-drift 17s ease-in-out infinite alternate; }
+@keyframes orb-drift { from { transform: translate3d(0,0,0) scale(1); } to { transform: translate3d(-34px,26px,0) scale(1.12); } }
+.hero-visual {
+  background: linear-gradient(150deg, rgba(255,255,255,.07), rgba(20,19,17,.55) 45%, rgba(217,102,75,.08));
+  backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+  box-shadow: 0 34px 90px rgba(0,0,0,.5), 0 8px 28px rgba(217,102,75,.14), inset 0 1px rgba(255,255,255,.12);
+  border-radius: 14px;
+}
+.hero-tilt { transform-style: preserve-3d; }
+.hero-portrait-frame { border-radius: 10px; box-shadow: 0 22px 55px rgba(0,0,0,.45); }
+.hero-title { text-shadow: 0 18px 50px rgba(0,0,0,.45); }
+.hero-specialties span { background: rgba(255,255,255,.04); backdrop-filter: blur(8px); border-radius: 999px; transition: transform .2s ease, border-color .2s ease; }
+.hero-specialties span:hover { transform: translateY(-2px); border-color: rgba(217,102,75,.55); }
+.action-primary { box-shadow: 0 14px 34px rgba(217,102,75,.35); border-radius: 10px; }
+.action-secondary { border-radius: 10px; background: rgba(255,255,255,.03); backdrop-filter: blur(8px); }
+
+/* Project cards 3D */
+.project-tilt-wrap { perspective: 1200px; }
+.project-card-3d {
+  background: linear-gradient(155deg, rgba(255,255,255,.065), rgba(18,17,15,.88) 48%, rgba(217,102,75,.06)) !important;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0 24px 60px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.09) !important;
+  transition: border-color .25s ease, box-shadow .35s ease;
+}
+.project-card-3d:hover {
+  border-color: rgba(217,102,75,.5) !important;
+  box-shadow: 0 42px 95px rgba(0,0,0,.5), 0 14px 38px rgba(217,102,75,.20), inset 0 1px rgba(255,255,255,.14) !important;
+}
+#projects { background:
+  radial-gradient(820px 460px at 92% 0%, rgba(217,102,75,.10), transparent 60%),
+  radial-gradient(700px 420px at 0% 100%, rgba(228,193,127,.07), transparent 60%); }
+
+/* Glass polish site-wide */
+.glass { backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px); }
+.site-nav { border-radius: 14px; box-shadow: 0 20px 55px rgba(0,0,0,.38), inset 0 1px rgba(255,255,255,.07); }
+
+/* Light mode: keep new layers readable */
+html:not(.dark) .hero-page { background: radial-gradient(900px 520px at 85% 18%, rgba(217,102,75,.16), transparent 60%), #f3eee4; }
+html:not(.dark) .hero-title, html:not(.dark) .hero-caption strong { color: #1c1917; }
+html:not(.dark) .hero-intro, html:not(.dark) .hero-caption { color: #57534e; }
+html:not(.dark) .hero-visual { background: linear-gradient(150deg, rgba(255,255,255,.75), rgba(255,255,255,.45)); }
+html:not(.dark) .project-card-3d { background: linear-gradient(155deg, rgba(255,255,255,.9), rgba(250,247,240,.85)) !important; }
+
+@media (max-width: 760px) {
+  .hero-orb-a { width: 240px; height: 240px; }
+  .hero-orb-b { width: 190px; height: 190px; }
+  .depth-1, .depth-2, .depth-3 { transform: none; }
+}
+@media (hover: none) { .tilt-shine { display: none; } }
+@media (prefers-reduced-motion: reduce) { .hero-orb { animation: none; } }

@@ -3,6 +3,7 @@ import { motion } from 'framer-motion';
 import { ArrowDownRight, ArrowUpRight, Download, Mail, MapPin } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 import ProfileImage from '../assets/focus.webp';
+import Tilt from './Tilt';
 
 const SOCIALS = [
   { icon: GitHubIcon, href: 'https://github.com/ahmedkemo99', label: 'GitHub' },
@@ -15,6 +16,9 @@ const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior:
 export default function Hero() {
   return (
     <section id="home" className="hero-page">
+      <div className="hero-orb hero-orb-a" aria-hidden="true" />
+      <div className="hero-orb hero-orb-b" aria-hidden="true" />
+      <div className="hero-orb hero-orb-c" aria-hidden="true" />
       <div className="hero-coordinate hero-coordinate-top" aria-hidden="true">30°00&apos; N / 31°12&apos; E</div>
       <div className="hero-coordinate hero-coordinate-bottom" aria-hidden="true">FIELD NOTES — 2026</div>
 
@@ -84,8 +88,9 @@ export default function Hero() {
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.8, delay: 0.12, ease: 'easeOut' }}
         >
-          <div className="hero-visual-label"><span>PROFILE / 001</span><span>CAIRO, EG</span></div>
-          <div className="hero-portrait-frame">
+          <Tilt className="hero-tilt" max={9} lift={18}>
+          <div className="hero-visual-label depth-3"><span>PROFILE / 001</span><span>CAIRO, EG</span></div>
+          <div className="hero-portrait-frame depth-2">
             <div className="portrait-registration portrait-registration-top" />
             <div className="portrait-registration portrait-registration-bottom" />
             <img src={ProfileImage} alt="Ahmed Kamal Youssef" fetchPriority="high" decoding="async" />
@@ -104,10 +109,11 @@ export default function Hero() {
             </svg>
             <div className="portrait-stamp"><span>AK</span><small>FIELD<br />ENGINEER</small></div>
           </div>
-          <div className="hero-visual-caption">
+          <div className="hero-visual-caption depth-3">
             <span>WEB SYSTEMS</span><span className="caption-cross">×</span><span>EMBEDDED WORK</span>
           </div>
           <div className="hero-coordinate-vertical" aria-hidden="true">ENGINEERING / DESIGN / SYSTEMS</div>
+          </Tilt>
         </motion.div>
       </div>
 

@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, X, BadgeCheck, Cpu, Globe, Leaf } from 'lucide-react';
 import { GitHubIcon } from './SocialIcons';
+import Tilt from './Tilt';
 
 const PROJECTS = [
   {
@@ -157,13 +158,17 @@ export default function Projects() {
                 <motion.div
                   layout
                   key={project.id}
-                  initial={{ opacity: 0, scale: 0.94 }}
-                  animate={{ opacity: 1, scale: 1 }}
+                  initial={{ opacity: 0, y: 28, rotateX: 10 }}
+                  animate={{ opacity: 1, y: 0, rotateX: 0 }}
                   exit={{ opacity: 0, scale: 0.94 }}
-                  transition={{ duration: 0.4 }}
-                  whileHover={{ y: -6 }}
+                  transition={{ duration: 0.45 }}
+                  className="project-tilt-wrap"
+                >
+                <Tilt
+                  max={8}
+                  lift={16}
                   onClick={() => setSelected(project)}
-                  className={`glass border border-stone-200/50 dark:border-stone-800/40 rounded-[2rem] overflow-hidden shadow-md hover:shadow-xl hover:border-orange-500/25 transition-all duration-300 cursor-pointer group flex flex-col`}
+                  className={`glass project-card-3d border border-stone-200/50 dark:border-stone-800/40 rounded-[2rem] overflow-hidden cursor-pointer group flex flex-col h-full`}
                 >
                   {/* Card visual header */}
                   <div className={`relative h-48 bg-gradient-to-br ${project.gradient} flex items-center justify-center overflow-hidden`}>
@@ -171,7 +176,7 @@ export default function Projects() {
                     <div className="absolute w-32 h-32 bg-white/10 rounded-full blur-2xl" />
                     <Icon size={64} className="text-white/30 absolute" />
                     <div className="relative z-10 flex flex-col items-center gap-2">
-                      <div className="w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/20">
+                      <div className="depth-3 w-14 h-14 rounded-2xl bg-white/20 backdrop-blur-sm flex items-center justify-center border border-white/20">
                         <Icon size={28} className="text-white" />
                       </div>
                     </div>
@@ -190,7 +195,7 @@ export default function Projects() {
                   </div>
 
                   {/* Card content */}
-                  <div className="p-7 flex flex-col flex-grow">
+                  <div className="p-7 flex flex-col flex-grow depth-1">
                     <span className="text-[10px] font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400 mb-2">
                       {project.categoryLabel}
                     </span>
@@ -218,6 +223,7 @@ export default function Projects() {
                       )}
                     </div>
                   </div>
+                </Tilt>
                 </motion.div>
               );
             })}

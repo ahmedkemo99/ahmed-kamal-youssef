@@ -31,21 +31,6 @@ const EXPERIENCE = [
       'The HCIA-AI certificate confirms course completion, not passing the Huawei certification exam.',
     ],
   },
-
-  {
-    role: 'Software & Web Developer',
-    company: 'Aqua International',
-    type: 'Full-time',
-    duration: '1.5 Years',
-    mode: 'On-site',
-    color: 'from-stone-500 to-orange-500',
-    dotColor: 'bg-stone-500',
-    responsibilities: [
-      'Built interactive frontend components and multi-page web applications.',
-      'Handled both software and web development tasks for internal systems.',
-      'Refactored legacy codebases, decreasing page load times and bounce rates.',
-    ],
-  },
   {
     role: 'Web Developer',
     company: 'Most Electronics',

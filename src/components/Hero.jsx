@@ -23,7 +23,8 @@ const MODULES = [
   { id: 'skills', code: 'MOD.02', label: 'Skills' },
   { id: 'experience', code: 'MOD.03', label: 'Experience' },
   { id: 'projects', code: 'MOD.04', label: 'Deployments' },
-  { id: 'contact', code: 'MOD.08', label: 'Contact' },
+  { id: 'services', code: 'MOD.05', label: 'Services' },
+  { id: 'certifications', code: 'MOD.06', label: 'Certificates' },
 ];
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });

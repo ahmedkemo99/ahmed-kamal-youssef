@@ -11,7 +11,6 @@ const NAV_LINKS = [
   { id: 'projects',       label: 'Projects'       },
   { id: 'services',       label: 'Services'       },
   { id: 'certifications', label: 'Certifications' },
-  { id: 'contact',        label: 'Contact'        },
 ];
 
 const SOCIALS = [

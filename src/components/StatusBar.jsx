@@ -11,7 +11,7 @@ export default function StatusBar() {
     const tick = () => setClock(fmt.format(new Date()));
     tick();
     const t = setInterval(tick, 1000);
-    const ids = ['home', 'about', 'skills', 'experience', 'projects', 'graphic-design', 'services', 'certifications', 'contact'];
+    const ids = ['home', 'about', 'skills', 'experience', 'projects', 'services', 'certifications'];
     const observers = ids.map((id) => {
       const el = document.getElementById(id);
       if (!el) return null;

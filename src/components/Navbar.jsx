@@ -8,7 +8,6 @@ const NAV_LINKS = [
   { id: 'skills', label: 'Skills' },
   { id: 'experience', label: 'Experience' },
   { id: 'projects', label: 'Projects' },
-  { id: 'graphic-design', label: 'Design' },
   { id: 'services', label: 'Services' },
   { id: 'certifications', label: 'Certificates' },
 ];
@@ -74,9 +73,9 @@ export default function Navbar() {
 
           <div className="nav-actions">
             <ThemeToggle />
-            <button className="nav-contact" onClick={() => scrollTo('contact')}>
+            <a className="nav-contact" href="mailto:a.kemo2362003@gmail.com">
               Contact <ArrowUpRight size={14} />
-            </button>
+            </a>
           </div>
 
           <button
@@ -106,13 +105,13 @@ export default function Navbar() {
               initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 28 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
             >
-              <div className="mobile-nav-heading"><span>MODULES</span><span>MOD.01—08</span></div>
+              <div className="mobile-nav-heading"><span>MODULES</span><span>MOD.01—06</span></div>
               {NAV_LINKS.map((link, index) => (
                 <button key={link.id} onClick={() => scrollTo(link.id)} className={active === link.id ? 'is-active' : ''}>
                   <span>{String(index + 1).padStart(2, '0')}</span>{link.label}<ArrowUpRight size={15} />
                 </button>
               ))}
-              <button className="mobile-nav-contact" onClick={() => scrollTo('contact')}>Contact Ahmed <ArrowUpRight size={15} /></button>
+              <a className="mobile-nav-contact" href="mailto:a.kemo2362003@gmail.com">Contact Ahmed <ArrowUpRight size={15} /></a>
             </motion.nav>
           </>
         )}

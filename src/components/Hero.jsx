@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowDownRight, ArrowUpRight, Download, Mail, MapPin } from 'lucide-react';
+import { ArrowDownRight, Download, Mail, MapPin } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 import ProfileImage from '../assets/focus.webp';
 import Tilt from './Tilt';
@@ -11,59 +11,113 @@ const SOCIALS = [
   { icon: Mail, href: 'mailto:a.kemo2362003@gmail.com', label: 'Email' },
 ];
 
+const BOOT_LINES = [
+  '> boot ahmed_kamal.sys',
+  '> loading modules: ai / full-stack / embedded ... OK',
+  '> interface: screens + circuits ... OK',
+  '> status: ONLINE — available for opportunities',
+];
+
+const MODULES = [
+  { id: 'about', code: 'MOD.01', label: 'About' },
+  { id: 'skills', code: 'MOD.02', label: 'Skills' },
+  { id: 'experience', code: 'MOD.03', label: 'Experience' },
+  { id: 'projects', code: 'MOD.04', label: 'Deployments' },
+  { id: 'contact', code: 'MOD.08', label: 'Contact' },
+];
+
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
+function useBootTyping() {
+  const [lines, setLines] = useState([]);
+  const [current, setCurrent] = useState('');
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setLines(BOOT_LINES);
+      return undefined;
+    }
+    let line = 0;
+    let char = 0;
+    let timer;
+    const tick = () => {
+      if (line >= BOOT_LINES.length) return;
+      const text = BOOT_LINES[line];
+      char += 1;
+      setCurrent(text.slice(0, char));
+      if (char >= text.length) {
+        setLines((prev) => [...prev, text]);
+        setCurrent('');
+        line += 1;
+        char = 0;
+        timer = setTimeout(tick, 260);
+      } else {
+        timer = setTimeout(tick, 18);
+      }
+    };
+    timer = setTimeout(tick, 350);
+    return () => clearTimeout(timer);
+  }, []);
+  return { lines, current, done: lines.length >= BOOT_LINES.length };
+}
+
+function useCairoClock() {
+  const [now, setNow] = useState(() => new Date());
+  useEffect(() => {
+    const t = setInterval(() => setNow(new Date()), 1000);
+    return () => clearInterval(t);
+  }, []);
+  return new Intl.DateTimeFormat('en-GB', {
+    hour: '2-digit', minute: '2-digit', second: '2-digit',
+    hour12: false, timeZone: 'Africa/Cairo',
+  }).format(now);
+}
+
 export default function Hero() {
+  const { lines, current, done } = useBootTyping();
+  const clock = useCairoClock();
+
   return (
     <section id="home" className="hero-page">
-      <div className="hero-orb hero-orb-a" aria-hidden="true" />
-      <div className="hero-orb hero-orb-b" aria-hidden="true" />
-      <div className="hero-orb hero-orb-c" aria-hidden="true" />
-      <div className="hero-coordinate hero-coordinate-top" aria-hidden="true">30°00&apos; N / 31°12&apos; E</div>
-      <div className="hero-coordinate hero-coordinate-bottom" aria-hidden="true">FIELD NOTES — 2026</div>
-
+      <div className="hero-scanlines" aria-hidden="true" />
       <div className="hero-layout">
         <motion.div
           className="hero-copy"
           initial={{ opacity: 0, y: 24 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, ease: 'easeOut' }}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <div className="hero-kicker">
-            <span className="hero-live-dot" />
-            <span>AI Engineer · Full Stack Developer</span>
-            <i />
-            <span>Available for opportunities</span>
+          <div className="terminal-window" aria-label="System boot sequence">
+            <div className="terminal-bar">
+              <span className="terminal-dot" /><span className="terminal-dot" /><span className="terminal-dot" />
+              <span className="terminal-path">ak@control-room: ~/portfolio</span>
+              <span className="terminal-clock">{clock} CAI</span>
+            </div>
+            <div className="terminal-body">
+              {lines.map((line) => <p key={line} className="terminal-line">{line}</p>)}
+              {!done && <p className="terminal-line">{current}<span className="terminal-cursor" /></p>}
+              {done && <p className="terminal-line terminal-prompt">&gt; whoami<span className="terminal-cursor" /></p>}
+            </div>
           </div>
 
-          <h1 className="hero-title">
-            <span>Ahmed</span>
-            <span className="hero-title-second">Kamal <em>Youssef.</em></span>
-          </h1>
-
-          <div className="hero-caption">
-            <span className="hero-caption-index">01—08</span>
-            <p>Building across <strong>screens</strong> and <strong>circuits</strong>.</p>
-          </div>
-
-          <p className="hero-intro">
-            AI Engineer and Full Stack Developer focused on scalable web applications,
-            clear interfaces, and embedded systems that connect software with the physical world.
+          <p className="hero-role">
+            <span className="hero-live-dot" /> AI Engineer · Full Stack Developer · Embedded / IoT
           </p>
-
-          <div className="hero-specialties" aria-label="Areas of work">
-            <span>AI engineering</span>
-            <span>Web development</span>
-            <span>Embedded systems</span>
-            <span>Graphic design</span>
-          </div>
+          <h1 className="hero-title">
+            <span>Ahmed Kamal</span>
+            <span className="hero-title-second">Youssef<em>_</em></span>
+          </h1>
+          <p className="hero-intro">
+            Building across <strong>screens</strong> and <strong>circuits</strong> — scalable web
+            applications, clear interfaces, and embedded systems that connect software
+            with the physical world.
+          </p>
 
           <div className="hero-actions">
             <button className="action-primary" onClick={() => scrollTo('projects')}>
-              Explore selected work <ArrowDownRight size={17} />
+              ./view_deployments <ArrowDownRight size={16} />
             </button>
             <a className="action-secondary" href="/AHMED_KAMAL_YOUSSEF_CV.pdf" download="Ahmed_Kamal_Youssef_CV.pdf">
-              <Download size={16} /> Get my CV
+              <Download size={15} /> download_cv.pdf
             </a>
           </div>
 
@@ -71,14 +125,12 @@ export default function Hero() {
             <div className="hero-socials" aria-label="Social links">
               {SOCIALS.map(({ icon: Icon, href, label }) => (
                 <a key={label} href={href} aria-label={label} target={href.startsWith('mailto:') ? undefined : '_blank'} rel="noopener noreferrer">
-                  <Icon size={16} />
+                  <Icon size={15} />
                 </a>
               ))}
             </div>
-            <div className="hero-location"><MapPin size={14} /> Faisal, Giza, Egypt</div>
-            <button className="hero-contact-link" onClick={() => scrollTo('contact')}>
-              Start a conversation <ArrowUpRight size={14} />
-            </button>
+            <span className="hero-location"><MapPin size={13} /> Faisal, Giza, Egypt</span>
+            <span className="hero-available">● Available for opportunities</span>
           </div>
         </motion.div>
 
@@ -86,40 +138,37 @@ export default function Hero() {
           className="hero-visual"
           initial={{ opacity: 0, x: 24 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, delay: 0.12, ease: 'easeOut' }}
+          transition={{ duration: 0.7, delay: 0.12, ease: 'easeOut' }}
         >
-          <Tilt className="hero-tilt" max={9} lift={18}>
-          <div className="hero-visual-label depth-3"><span>PROFILE / 001</span><span>CAIRO, EG</span></div>
-          <div className="hero-portrait-frame depth-2">
-            <div className="portrait-registration portrait-registration-top" />
-            <div className="portrait-registration portrait-registration-bottom" />
-            <img src={ProfileImage} alt="Ahmed Kamal Youssef" fetchPriority="high" decoding="async" />
-            <div className="portrait-wash" />
-            <svg className="portrait-drawing" viewBox="0 0 520 620" fill="none" aria-hidden="true">
-              <path d="M-45 440C65 362 80 188 205 155s171 68 252-11 89-126 122-164" />
-              <path d="M-42 474C74 397 97 225 218 190s163 66 245-7 91-123 128-160" />
-              <path d="M-36 509C87 433 113 263 232 227s159 62 240-4 93-120 133-155" />
-              <path d="M-32 544C98 469 129 303 247 264s154 58 235-1 96-117 138-151" />
-              <path d="M-25 578C109 506 145 341 260 301s150 52 231 2 99-113 145-146" />
-              <path d="M-16 613C123 542 161 380 274 339s144 48 227 8 103-109 151-141" />
-              <path d="M-8 647C137 579 180 418 288 376s140 45 224 14 106-105 158-137" />
-              <path d="M20 0v620M100 0v620M180 0v620M260 0v620M340 0v620M420 0v620M500 0v620" className="portrait-gridline" />
-              <circle cx="381" cy="154" r="7" className="portrait-marker" />
-              <path d="M381 154h91v-42" className="portrait-marker-line" />
-            </svg>
-            <div className="portrait-stamp"><span>AK</span><small>FIELD<br />ENGINEER</small></div>
-          </div>
-          <div className="hero-visual-caption depth-3">
-            <span>WEB SYSTEMS</span><span className="caption-cross">×</span><span>EMBEDDED WORK</span>
-          </div>
-          <div className="hero-coordinate-vertical" aria-hidden="true">ENGINEERING / DESIGN / SYSTEMS</div>
+          <Tilt className="operator-feed" max={7} lift={14}>
+            <div className="feed-bar depth-3">
+              <span>OPERATOR_FEED // CAM.01</span>
+              <span className="feed-rec">● REC {clock}</span>
+            </div>
+            <div className="feed-frame depth-2">
+              <img src={ProfileImage} alt="Ahmed Kamal Youssef" fetchPriority="high" decoding="async" />
+              <div className="feed-scan" aria-hidden="true" />
+              <span className="hud hud-tl" /><span className="hud hud-tr" />
+              <span className="hud hud-bl" /><span className="hud hud-br" />
+              <span className="feed-tag">SUBJECT: A. KAMAL</span>
+            </div>
+            <dl className="feed-telemetry depth-1">
+              <div><dt>STATUS</dt><dd className="is-online">ONLINE</dd></div>
+              <div><dt>ROLE</dt><dd>AI / FULL-STACK</dd></div>
+              <div><dt>STACK</dt><dd>WEB + EMBEDDED</dd></div>
+              <div><dt>BASE</dt><dd>FAISAL, GIZA</dd></div>
+            </dl>
           </Tilt>
         </motion.div>
       </div>
 
-      <button className="hero-scroll-cue" onClick={() => scrollTo('about')} aria-label="Scroll to About">
-        <span>Scroll to explore</span><span className="scroll-cue-line" /><ArrowDownRight size={14} />
-      </button>
+      <nav className="module-strip" aria-label="Portfolio modules">
+        {MODULES.map((m) => (
+          <button key={m.id} onClick={() => scrollTo(m.id)}>
+            <span>{m.code}</span>{m.label}
+          </button>
+        ))}
+      </nav>
     </section>
   );
 }

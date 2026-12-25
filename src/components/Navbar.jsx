@@ -55,8 +55,8 @@ export default function Navbar() {
       <header className={`site-nav${scrolled ? ' is-scrolled' : ''}`}>
         <nav className="site-nav-inner" aria-label="Main navigation">
           <button className="site-brand" onClick={() => scrollTo('home')} aria-label="Ahmed Kamal Youssef, home">
-            <span className="site-brand-mark">AK<span>/</span></span>
-            <span className="site-brand-name">AHMED KAMAL<small>AI ENGINEER / FULL STACK</small></span>
+            <span className="site-brand-mark">AK<span>_</span></span>
+            <span className="site-brand-name">AHMED KAMAL<small>AK.SYS // CONTROL ROOM</small></span>
           </button>
 
           <div className="site-nav-links">
@@ -106,7 +106,7 @@ export default function Navbar() {
               initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: 28 }}
               transition={{ duration: 0.22, ease: 'easeOut' }}
             >
-              <div className="mobile-nav-heading"><span>INDEX</span><span>01—08</span></div>
+              <div className="mobile-nav-heading"><span>MODULES</span><span>MOD.01—08</span></div>
               {NAV_LINKS.map((link, index) => (
                 <button key={link.id} onClick={() => scrollTo(link.id)} className={active === link.id ? 'is-active' : ''}>
                   <span>{String(index + 1).padStart(2, '0')}</span>{link.label}<ArrowUpRight size={15} />

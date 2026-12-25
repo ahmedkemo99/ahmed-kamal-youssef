@@ -76,6 +76,70 @@ const PROJECTS = [
     github: null,
     demo: null,
   },
+  {
+    id: 4,
+    title: 'FixPoint',
+    category: 'fullstack',
+    categoryLabel: 'Full Stack Application',
+    icon: Globe,
+    gradient: 'from-blue-600 to-cyan-500',
+    glowColor: 'shadow-blue-500/20',
+    description: 'Repair-shop management system built with C# and Windows Forms on .NET, with customers, devices, repair orders, invoices and backup/restore.',
+    longDescription: 'FixPoint is a repair-shop management system covering customers, devices, technicians, repair orders, invoices and payments, with search, validation, SQLite persistence and backup/restore.',
+    tech: ['C#', '.NET', 'Windows Forms', 'SQLite'],
+    features: ['Customer and device management','Repair order workflow','Automatic pending invoice on completion','Backup and restore'],
+    featured: false,
+    github: 'https://github.com/ahmedkemo99/FixPoint',
+    demo: null,
+  },
+  {
+    id: 5,
+    title: 'Course Recommendation System',
+    category: 'fullstack',
+    categoryLabel: 'AI / Python Project',
+    icon: Cpu,
+    gradient: 'from-violet-600 to-purple-500',
+    glowColor: 'shadow-violet-500/20',
+    description: 'Python project for recommending courses based on user interests and course data.',
+    longDescription: 'A Python-based course recommendation system that suggests suitable courses from available course data.',
+    tech: ['Python'],
+    features: ['Course recommendation logic','Python implementation'],
+    featured: false,
+    github: 'https://github.com/ahmedkemo99/Course-Recommendation-System',
+    demo: null,
+  },
+  {
+    id: 6,
+    title: 'ML Projects',
+    category: 'fullstack',
+    categoryLabel: 'Machine Learning',
+    icon: Cpu,
+    gradient: 'from-rose-600 to-pink-500',
+    glowColor: 'shadow-rose-500/20',
+    description: 'Machine learning experiments and notebooks in Python.',
+    longDescription: 'A collection of machine learning experiments and analysis notebooks built in Python.',
+    tech: ['Python', 'Machine Learning'],
+    features: ['ML experiments','Data analysis notebooks'],
+    featured: false,
+    github: 'https://github.com/ahmedkemo99/ML',
+    demo: null,
+  },
+  {
+    id: 7,
+    title: 'Churn or No Churn',
+    category: 'fullstack',
+    categoryLabel: 'Machine Learning',
+    icon: Leaf,
+    gradient: 'from-amber-600 to-yellow-500',
+    glowColor: 'shadow-amber-500/20',
+    description: 'Customer churn prediction notebook using machine learning.',
+    longDescription: 'A Jupyter notebook project exploring customer churn prediction with machine learning.',
+    tech: ['Python', 'Jupyter Notebook', 'Machine Learning'],
+    features: ['Churn prediction','Notebook analysis'],
+    featured: false,
+    github: 'https://github.com/ahmedkemo99/churn-or-no-churn',
+    demo: null,
+  },
 ];
 
 const FILTERS = [
@@ -184,6 +248,11 @@ export default function Projects() {
                     <p className="text-xs text-stone-500 dark:text-stone-400 leading-relaxed mb-5 line-clamp-2">
                       {project.description}
                     </p>
+                    {project.github && (
+                      <a href={project.github} target="_blank" rel="noopener noreferrer" onClick={(e) => e.stopPropagation()} className="inline-flex items-center gap-2 text-xs font-bold text-stone-700 dark:text-stone-200 mb-4 hover:text-orange-600">
+                        <GitHubIcon size={16} /> GitHub
+                      </a>
+                    )}
                     <div className="flex flex-wrap gap-1.5 mt-auto">
                       {project.tech.slice(0, 3).map((t) => (
                         <span key={t} className="text-[9px] font-bold px-2.5 py-1.5 rounded-lg bg-stone-100 dark:bg-stone-900 border border-stone-200/50 dark:border-stone-800/50 text-stone-500 dark:text-stone-400 uppercase tracking-wider">

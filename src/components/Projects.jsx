@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ExternalLink, X, BadgeCheck, Cpu, Globe, Leaf } from 'lucide-react';
 import { GitHubIcon } from './SocialIcons';
@@ -57,6 +57,22 @@ const FILTERS = [
 export default function Projects() {
   const [filter, setFilter]       = useState('all');
   const [selected, setSelected]   = useState(null);
+
+  useEffect(() => {
+    if (!selected) return;
+    const prevOverflow = document.body.style.overflow;
+    const prevPadding = document.body.style.paddingRight;
+    const scrollbar = window.innerWidth - document.documentElement.clientWidth;
+    document.body.style.overflow = 'hidden';
+    if (scrollbar > 0) document.body.style.paddingRight = `${scrollbar}px`;
+    const onKey = (e) => { if (e.key === 'Escape') setSelected(null); };
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      document.body.style.paddingRight = prevPadding;
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [selected]);
 
   const filtered = filter === 'all'
     ? PROJECTS
@@ -217,7 +233,7 @@ export default function Projects() {
               </div>
 
               {/* Scrollable content */}
-              <div className="p-6 sm:p-8 overflow-y-auto space-y-6 flex-grow">
+              <div className="p-6 sm:p-8 overflow-y-auto overscroll-contain space-y-6 flex-grow">
                 <div>
                   <span className="text-[10px] font-extrabold uppercase tracking-widest text-orange-600 dark:text-orange-400">
                     {selected.categoryLabel}

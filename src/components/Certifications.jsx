@@ -45,6 +45,7 @@ export default function Certifications() {
     <section id="certifications" className="section">
       <div className="wrap">
         <div className="section-head">
+          <div className="msg-row msg-row-user"><div className="msg-user" dir="rtl">إيه شهاداتك؟</div></div>
           <p className="section-eyebrow">Learning &amp; Achievements</p>
           <h2>Certifications</h2>
           <p className="section-sub">

@@ -3,10 +3,10 @@ import { Sun, Moon } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 export default function ThemeToggle() {
-  const [theme, setTheme] = useState('light'); // Light is the primary theme
+  const [theme, setTheme] = useState('dark'); // Dark chat theme is the primary theme
 
   useEffect(() => {
-    const activeTheme = localStorage.getItem('theme') === 'dark' ? 'dark' : 'light';
+    const activeTheme = localStorage.getItem('theme') === 'light' ? 'light' : 'dark';
     setTheme(activeTheme);
     document.documentElement.classList.toggle('dark', activeTheme === 'dark');
   }, []);

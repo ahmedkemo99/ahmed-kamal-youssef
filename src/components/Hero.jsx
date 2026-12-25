@@ -1,6 +1,6 @@
-import React from 'react';
+import React, { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Download, Mail, MapPin } from 'lucide-react';
+import { Download, Mail, MapPin, Sparkles, ArrowUp } from 'lucide-react';
 import { GitHubIcon, LinkedInIcon } from './SocialIcons';
 import ProfileImage from '../assets/focus.webp';
 
@@ -10,70 +10,118 @@ const SOCIALS = [
   { icon: Mail, href: 'mailto:a.kemo2362003@gmail.com', label: 'Email' },
 ];
 
+const CHIPS = [
+  { id: 'projects', label: 'مشاريعي' },
+  { id: 'skills', label: 'مهاراتي' },
+  { id: 'experience', label: 'خبرتي' },
+  { id: 'certifications', label: 'شهاداتي' },
+  { id: 'about', label: 'عني' },
+  { id: 'services', label: 'خدماتي' },
+];
+
+const ANSWER =
+  'أنا أحمد كمال يوسف — AI Engineer & Full Stack Developer. ببني تطبيقات ويب قابلة للتوسع، وواجهات واضحة، وأنظمة Embedded / IoT بتربط السوفتوير بالعالم الحقيقي.';
+
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
-const fadeUp = (delay = 0) => ({
-  initial: { opacity: 0, y: 28 },
-  animate: { opacity: 1, y: 0 },
-  transition: { duration: 0.8, delay, ease: [0.22, 0.61, 0.36, 1] },
-});
+function useTypewriter(text, speed = 26) {
+  const [shown, setShown] = useState('');
+  useEffect(() => {
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      setShown(text);
+      return undefined;
+    }
+    let i = 0;
+    const timer = setInterval(() => {
+      i += 1;
+      setShown(text.slice(0, i));
+      if (i >= text.length) clearInterval(timer);
+    }, speed);
+    return () => clearInterval(timer);
+  }, [text, speed]);
+  return shown;
+}
 
 export default function Hero() {
+  const typed = useTypewriter(ANSWER);
+  const done = typed.length >= ANSWER.length;
+
   return (
     <section id="home" className="hero-page">
-      <div className="wrap">
-        <motion.p className="hero-eyebrow" {...fadeUp(0)}>
-          AI Engineer · Full Stack Developer · Embedded / IoT
-        </motion.p>
-        <motion.h1 className="hero-title" {...fadeUp(0.08)}>
-          Ahmed Kamal Youssef
-        </motion.h1>
-        <motion.p className="hero-role" {...fadeUp(0.16)}>
-          Building across screens and circuits.
-        </motion.p>
-        <motion.p className="hero-intro" {...fadeUp(0.24)}>
-          Scalable web applications, clear interfaces, and embedded systems
-          that connect <strong>software</strong> with the <strong>physical world</strong>.
-        </motion.p>
-
-        <motion.div className="hero-actions" {...fadeUp(0.32)}>
-          <button className="btn-primary" onClick={() => scrollTo('projects')}>
-            View Projects
-          </button>
-          <a className="btn-secondary" href="/AHMED_KAMAL_YOUSSEF_CV.pdf" download="Ahmed_Kamal_Youssef_CV.pdf">
-            <Download size={16} /> Download CV
-          </a>
+      <div className="wrap chat-thread">
+        <motion.div
+          className="msg-row msg-row-user"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, ease: 'easeOut' }}
+        >
+          <div className="msg-user" dir="rtl">مين أحمد كمال؟</div>
         </motion.div>
 
-        <motion.div className="hero-meta" {...fadeUp(0.4)}>
-          <span><span className="dot" />Available for opportunities</span>
-          <span className="hero-location"><MapPin size={14} /> Faisal, Giza, Egypt</span>
-          <span className="hero-socials" aria-label="Social links">
-            {SOCIALS.map(({ icon: Icon, href, label }) => (
-              <a
-                key={label}
-                href={href}
-                aria-label={label}
-                target={href.startsWith('mailto:') ? undefined : '_blank'}
-                rel="noopener noreferrer"
-              >
-                <Icon size={16} />
+        <motion.div
+          className="msg-row"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.35, ease: 'easeOut' }}
+        >
+          <img className="msg-avatar" src={ProfileImage} alt="Ahmed Kamal Youssef" fetchPriority="high" decoding="async" />
+          <div className="msg-body">
+            <p className="msg-name">Ahmed Kamal <Sparkles size={14} /></p>
+            <h1 className="hero-title">Ahmed Kamal Youssef</h1>
+            <p className="hero-role">AI Engineer &amp; Full Stack Developer</p>
+            <p className="hero-answer" dir="rtl" aria-live="polite">
+              {typed}
+              {!done && <span className="typing-cursor" aria-hidden="true" />}
+            </p>
+
+            <div className="hero-meta">
+              <span><span className="dot" />Available for opportunities</span>
+              <span className="hero-location"><MapPin size={14} /> Faisal, Giza, Egypt</span>
+              <span className="hero-socials" aria-label="Social links">
+                {SOCIALS.map(({ icon: Icon, href, label }) => (
+                  <a
+                    key={label}
+                    href={href}
+                    aria-label={label}
+                    target={href.startsWith('mailto:') ? undefined : '_blank'}
+                    rel="noopener noreferrer"
+                  >
+                    <Icon size={16} />
+                  </a>
+                ))}
+              </span>
+            </div>
+
+            <div className="hero-actions">
+              <a className="btn-primary" href="/AHMED_KAMAL_YOUSSEF_CV.pdf" download="Ahmed_Kamal_Youssef_CV.pdf">
+                <Download size={16} /> Download CV
               </a>
+              <a className="btn-secondary" href="mailto:a.kemo2362003@gmail.com">
+                <Mail size={16} /> Email me
+              </a>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div
+          className="composer"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.5, delay: 0.7, ease: 'easeOut' }}
+        >
+          <div className="prompt-chips" dir="rtl" aria-label="أسئلة جاهزة">
+            {CHIPS.map((chip) => (
+              <button key={chip.id} className="prompt-chip" onClick={() => scrollTo(chip.id)}>
+                {chip.label}
+              </button>
             ))}
-          </span>
+          </div>
+          <button className="composer-box" onClick={() => scrollTo('projects')} dir="rtl">
+            <span>اسأل عن مشاريعي…</span>
+            <span className="composer-send" aria-hidden="true"><ArrowUp size={16} /></span>
+          </button>
         </motion.div>
       </div>
-
-      <motion.div
-        className="hero-photo-wrap"
-        initial={{ opacity: 0, y: 48, scale: 0.98 }}
-        animate={{ opacity: 1, y: 0, scale: 1 }}
-        transition={{ duration: 1, delay: 0.45, ease: [0.22, 0.61, 0.36, 1] }}
-      >
-        <div className="hero-photo">
-          <img src={ProfileImage} alt="Ahmed Kamal Youssef" fetchPriority="high" decoding="async" />
-        </div>
-      </motion.div>
     </section>
   );
 }

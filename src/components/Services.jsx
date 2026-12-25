@@ -52,6 +52,7 @@ export default function Services() {
     <section id="services" className="section alt">
       <div className="wrap">
         <div className="section-head">
+          <div className="msg-row msg-row-user"><div className="msg-user" dir="rtl">تقدر تساعدني في إيه؟</div></div>
           <p className="section-eyebrow">What I Do</p>
           <h2>Services I Offer</h2>
         </div>

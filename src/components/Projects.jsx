@@ -44,6 +44,7 @@ export default function Projects() {
     <section id="projects" className="section">
       <div className="wrap">
         <div className="section-head">
+          <div className="msg-row msg-row-user"><div className="msg-user" dir="rtl">ورّيني مشاريعك</div></div>
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">

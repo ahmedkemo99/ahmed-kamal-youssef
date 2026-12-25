@@ -8,7 +8,7 @@ import Modal from './Modal';
 const PROJECTS = [
   {
     id: 2,
-    code: 'DEPLOY.01',
+    code: 'DWG.01',
     title: 'Travel Agency Website',
     categoryLabel: 'Frontend Web App',
     icon: Globe,
@@ -28,7 +28,7 @@ const PROJECTS = [
   },
   {
     id: 4,
-    code: 'DEPLOY.02',
+    code: 'DWG.02',
     title: 'Real Estate House Price Prediction',
     categoryLabel: 'Machine Learning',
     icon: Cpu,
@@ -47,9 +47,9 @@ export default function Projects() {
     <section id="projects" className="deploy-section">
       <div className="deploy-inner">
         <div className="module-header">
-          <p className="module-code">MOD.04 // DEPLOYMENTS</p>
+          <p className="module-code">SHEET 04 — SELECTED WORK</p>
           <h2>Featured Projects</h2>
-          <p className="module-sub">Selected work, shipped and inspectable. Open a deployment for the full log, or jump straight to the source.</p>
+          <p className="module-sub">Two finished builds, drawn to spec. Open a sheet for the full specification, or jump straight to the source code.</p>
         </div>
 
         <div className="deploy-grid">
@@ -67,7 +67,7 @@ export default function Projects() {
                 <Tilt max={6} lift={12} onClick={() => setSelected(project)} className="deploy-card group">
                   <div className="deploy-bar depth-3">
                     <span>{project.code}</span>
-                    <span className="deploy-status">● DEPLOYED</span>
+                    <span className="deploy-status">● COMPLETE</span>
                   </div>
                   <div className="deploy-icon depth-2"><Icon size={30} /></div>
                   <div className="deploy-body depth-1">
@@ -88,7 +88,7 @@ export default function Projects() {
                       >
                         <GitHubIcon size={15} /> GitHub <ArrowUpRight size={13} />
                       </a>
-                      <span className="deploy-open">open_log() →</span>
+                      <span className="deploy-open">view_spec →</span>
                     </div>
                   </div>
                 </Tilt>
@@ -103,17 +103,17 @@ export default function Projects() {
           <Modal onClose={() => setSelected(null)} label={selected.title}>
             <div className="deploy-modal-bar">
               <span>{selected.code} // {selected.categoryLabel.toUpperCase()}</span>
-              <span className="deploy-status">● DEPLOYED</span>
+              <span className="deploy-status">● COMPLETE</span>
             </div>
             <div className="modal-scroll deploy-modal-body">
               <h3>{selected.title}</h3>
-              <h4>&gt; overview</h4>
+              <h4>01 / Overview</h4>
               <p>{selected.longDescription}</p>
-              <h4>&gt; key_features</h4>
+              <h4>02 / Key Features</h4>
               <ul>
                 {selected.features.map((f) => <li key={f}><span>▸</span>{f}</li>)}
               </ul>
-              <h4>&gt; technologies</h4>
+              <h4>03 / Technologies</h4>
               <div className="deploy-tech">
                 {selected.tech.map((tech) => <span key={tech}>{tech}</span>)}
               </div>

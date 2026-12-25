@@ -12,10 +12,10 @@ const SOCIALS = [
 ];
 
 const BOOT_LINES = [
-  '> boot ahmed_kamal.sys',
-  '> loading modules: ai / full-stack / embedded ... OK',
-  '> interface: screens + circuits ... OK',
-  '> status: ONLINE — available for opportunities',
+  'DWG NO. AK-2026 — REV. C',
+  'TITLE: AI / FULL-STACK / EMBEDDED ENGINEER',
+  'MATERIAL: SCREENS + CIRCUITS',
+  'STATUS: AVAILABLE FOR OPPORTUNITIES',
 ];
 
 const scrollTo = (id) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -78,16 +78,16 @@ export default function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.6, ease: 'easeOut' }}
         >
-          <div className="terminal-window" aria-label="System boot sequence">
+          <div className="terminal-window" aria-label="Drawing title block">
             <div className="terminal-bar">
               <span className="terminal-dot" /><span className="terminal-dot" /><span className="terminal-dot" />
-              <span className="terminal-path">ak@control-room: ~/portfolio</span>
+              <span className="terminal-path">TITLE BLOCK — SHEET 01</span>
               <span className="terminal-clock">{clock} CAI</span>
             </div>
             <div className="terminal-body">
               {lines.map((line) => <p key={line} className="terminal-line">{line}</p>)}
               {!done && <p className="terminal-line">{current}<span className="terminal-cursor" /></p>}
-              {done && <p className="terminal-line terminal-prompt">&gt; whoami<span className="terminal-cursor" /></p>}
+              {done && <p className="terminal-line terminal-prompt">SCALE 1:1 — DO NOT SCALE DRAWING<span className="terminal-cursor" /></p>}
             </div>
           </div>
 
@@ -106,10 +106,10 @@ export default function Hero() {
 
           <div className="hero-actions">
             <button className="action-primary" onClick={() => scrollTo('projects')}>
-              ./view_deployments <ArrowDownRight size={16} />
+              View Projects <ArrowDownRight size={16} />
             </button>
             <a className="action-secondary" href="/AHMED_KAMAL_YOUSSEF_CV.pdf" download="Ahmed_Kamal_Youssef_CV.pdf">
-              <Download size={15} /> download_cv.pdf
+              <Download size={15} /> Download CV
             </a>
           </div>
 
@@ -134,18 +134,18 @@ export default function Hero() {
         >
           <Tilt className="operator-feed" max={7} lift={14}>
             <div className="feed-bar depth-3">
-              <span>OPERATOR_FEED // CAM.01</span>
-              <span className="feed-rec">● REC {clock}</span>
+              <span>FIG.01 — THE ENGINEER</span>
+              <span className="feed-rec">{clock} CAI</span>
             </div>
             <div className="feed-frame depth-2">
               <img src={ProfileImage} alt="Ahmed Kamal Youssef" fetchPriority="high" decoding="async" />
               <div className="feed-scan" aria-hidden="true" />
               <span className="hud hud-tl" /><span className="hud hud-tr" />
               <span className="hud hud-bl" /><span className="hud hud-br" />
-              <span className="feed-tag">SUBJECT: A. KAMAL</span>
+              <span className="feed-tag">A. KAMAL — FIG.01</span>
             </div>
             <dl className="feed-telemetry depth-1">
-              <div><dt>STATUS</dt><dd className="is-online">ONLINE</dd></div>
+              <div><dt>STATUS</dt><dd className="is-online">AVAILABLE</dd></div>
               <div><dt>ROLE</dt><dd>AI / FULL-STACK</dd></div>
               <div><dt>STACK</dt><dd>WEB + EMBEDDED</dd></div>
               <div><dt>BASE</dt><dd>FAISAL, GIZA</dd></div>

@@ -27,11 +27,11 @@ export default function StatusBar() {
 
   return (
     <div className="status-bar" aria-hidden="true">
-      <span className="status-online">● SYSTEM ONLINE</span>
+      <span className="status-online">● AVAILABLE FOR WORK</span>
       <span className="status-sep">|</span>
       <span>MODULE: {section}</span>
       <span className="status-sep status-hide-sm">|</span>
-      <span className="status-hide-sm">AK.SYS v2026</span>
+      <span className="status-hide-sm">DWG AK-2026 · REV C</span>
       <span className="status-spacer" />
       <span className="status-hide-sm">FAISAL, GIZA — EG</span>
       <span className="status-sep status-hide-sm">|</span>

@@ -35,6 +35,17 @@ const PROJECTS = [
     features: ['Data cleaning and normalization', 'Train / validation / test split', 'NumPy vs scikit-learn comparison', 'R2 and MSE evaluation'],
     github: 'https://github.com/ahmedkemo99/Real-Estate-House-Price-Prediction',
   },
+  {
+    id: 5,
+    title: 'PillSense',
+    categoryLabel: 'AI / RAG',
+    icon: Cpu,
+    description: 'A medication leaflet assistant using RAG with Gemini, Arabic and brand-name normalization, and medicine recognition from a box photo.',
+    longDescription: 'Answers medication questions from leaflets for 10 medicines (50 chunks) using retrieval-augmented generation with Gemini. Normalizes Arabic and brand names, recognizes the medicine from a photo of its box, and serves a Gradio interface.',
+    tech: ['Python', 'Gemini', 'RAG', 'Gradio'],
+    features: ['RAG over 10 medication leaflets', 'Arabic and brand-name normalization', 'Medicine recognition from box photo', 'Gradio interface'],
+    github: 'https://github.com/ahmedkemo99/PillSense',
+  },
 ];
 
 export default function Projects() {
@@ -47,7 +58,7 @@ export default function Projects() {
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">
-            Two finished builds. Open a project for the full details,
+            Three finished builds. Open a project for the full details,
             or jump straight to the source code.
           </p>
         </div>

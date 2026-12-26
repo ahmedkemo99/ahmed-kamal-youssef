@@ -34,6 +34,7 @@ const PROJECTS = [
     tech: ['Python', 'Pandas', 'NumPy', 'scikit-learn'],
     features: ['Data cleaning and normalization', 'Train / validation / test split', 'NumPy vs scikit-learn comparison', 'R2 and MSE evaluation'],
     github: 'https://github.com/ahmedkemo99/Real-Estate-House-Price-Prediction',
+    linkedin: 'https://lnkd.in/p/dQB2HeEd',
   },
   {
     id: 5,
@@ -45,6 +46,7 @@ const PROJECTS = [
     tech: ['Python', 'Gemini', 'RAG', 'Gradio'],
     features: ['RAG over 10 medication leaflets', 'Arabic and brand-name normalization', 'Medicine recognition from box photo', 'Gradio interface'],
     github: 'https://github.com/ahmedkemo99/PillSense',
+    linkedin: 'https://lnkd.in/p/dkEcpS5F',
   },
 ];
 
@@ -94,6 +96,17 @@ export default function Projects() {
                   >
                     <GitHubIcon size={16} /> GitHub <ChevronRight size={15} />
                   </a>
+                  {project.linkedin && (
+                    <a
+                      href={project.linkedin}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      onClick={(e) => e.stopPropagation()}
+                      className="project-github"
+                    >
+                      LinkedIn Post <ChevronRight size={15} />
+                    </a>
+                  )}
                   <span className="project-open">View details</span>
                 </div>
               </motion.article>
@@ -122,6 +135,11 @@ export default function Projects() {
                 <a href={selected.github} target="_blank" rel="noopener noreferrer" className="btn-primary">
                   <GitHubIcon size={17} /> Source Code
                 </a>
+                {selected.linkedin && (
+                  <a href={selected.linkedin} target="_blank" rel="noopener noreferrer" className="btn-primary">
+                    LinkedIn Post
+                  </a>
+                )}
               </div>
             </div>
           </Modal>

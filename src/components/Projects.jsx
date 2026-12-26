@@ -6,23 +6,15 @@ import Modal from './Modal';
 
 const PROJECTS = [
   {
-    id: 2,
-    title: 'Travel Agency Website',
-    categoryLabel: 'Frontend Web App',
+    id: 6,
+    title: 'FixPoint',
+    categoryLabel: 'Desktop App / C#',
     icon: Globe,
-    description: 'A fully responsive travel booking portal built with React and Vite, featuring multi-page routing, form validation, and modern UI.',
-    longDescription:
-      'A premium client-facing travel booking interface designed with modern aesthetics and fast performance. Built on React and Vite for blazing-fast load times, it supports multi-page routing via React Router DOM. Features include interactive destination browsing, a booking form with client-side validation (email, date, contact), responsive layout for all screen sizes, and custom animations.',
-    tech: ['React', 'Vite', 'HTML5', 'CSS3', 'JavaScript', 'React Router DOM'],
-    features: [
-      'Multi-page routing with React Router DOM',
-      'Interactive destination grid with search',
-      'Booking form with live client-side validation',
-      'Fully responsive across all screen sizes',
-      'Custom animations and modern card layouts',
-      'Optimized for speed using Vite bundler',
-    ],
-    github: 'https://github.com/ahmedkamal88/travel_3alatoool',
+    description: 'A repair-shop management desktop app built with C# Windows Forms and SQLite, covering customers, devices, repair orders, invoices and payments.',
+    longDescription: 'FixPoint manages the full repair workflow: customer and device registration, technician assignment, repair orders with status tracking, automatic invoice creation on completion, payments, and delivery after full payment. Built with C# Windows Forms, ADO.NET and SQLite, with role-based access for Admin, Employee and Technician.',
+    tech: ['C#', 'Windows Forms', '.NET', 'SQLite', 'ADO.NET'],
+    features: ['Customers, devices and technicians management', 'Repair orders with status workflow', 'Automatic invoice on completion', 'Payments and delivery tracking', 'Role-based access: Admin / Employee / Technician'],
+    github: 'https://github.com/ahmedkemo99/FixPoint',
   },
   {
     id: 4,

@@ -233,3 +233,6 @@ img{max-width:100%;display:block}
   .hero-arrow{display:none}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.project-image{width:100%;aspect-ratio:16/10;object-fit:cover;border:2px solid var(--border);box-shadow:5px 5px 0 rgba(22,19,14,.85);margin-bottom:18px;background:#fff}
+.modal-image{width:100%;aspect-ratio:16/10;object-fit:cover;border:2px solid var(--border);box-shadow:5px 5px 0 rgba(22,19,14,.85);margin:18px 0 4px;background:#fff}

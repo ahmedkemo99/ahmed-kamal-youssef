@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Cpu, Globe, ChevronRight } from 'lucide-react';
 import { GitHubIcon } from './SocialIcons';
 import Modal from './Modal';
+import { fixpointImage, realEstateImage, pillSenseImage, arabicSentimentImage } from '../data/projectImages';
 
 const PROJECTS = [
   {
@@ -15,6 +16,7 @@ const PROJECTS = [
     tech: ['C#', 'Windows Forms', '.NET', 'SQLite', 'ADO.NET'],
     features: ['Customers, devices and technicians management', 'Repair orders with status workflow', 'Automatic invoice on completion', 'Payments and delivery tracking', 'Role-based access: Admin / Employee / Technician'],
     github: 'https://github.com/ahmedkemo99/FixPoint',
+    image: fixpointImage,
   },
   {
     id: 4,
@@ -26,6 +28,7 @@ const PROJECTS = [
     tech: ['Python', 'Pandas', 'NumPy', 'scikit-learn'],
     features: ['Data cleaning and normalization', 'Train / validation / test split', 'NumPy vs scikit-learn comparison', 'R2 and MSE evaluation'],
     github: 'https://github.com/ahmedkemo99/Real-Estate-House-Price-Prediction',
+    image: realEstateImage,
     linkedin: 'https://lnkd.in/p/dQB2HeEd',
   },
   {
@@ -38,7 +41,21 @@ const PROJECTS = [
     tech: ['Python', 'Gemini', 'RAG', 'Gradio'],
     features: ['RAG over 10 medication leaflets', 'Arabic and brand-name normalization', 'Medicine recognition from box photo', 'Gradio interface'],
     github: 'https://github.com/ahmedkemo99/PillSense',
+    image: pillSenseImage,
     linkedin: 'https://lnkd.in/p/dkEcpS5F',
+  },
+  {
+    id: 7,
+    title: 'Arabic Sentiment Analysis',
+    categoryLabel: 'NLP / Machine Learning',
+    icon: Cpu,
+    description: 'Arabic sentiment classification with Arabic text cleaning, TF-IDF and model comparison. Best model: Logistic Regression at 79.5% accuracy.',
+    longDescription: 'Classifies Arabic text as positive or negative using Arabic text cleaning, TF-IDF features and a comparison of machine learning models on a documented public Arabic dataset (CC-BY-4.0). The best model, Logistic Regression, reached 79.5% accuracy and Macro F1 0.778 on a 2,829-text test set. Includes a Gradio interface.',
+    tech: ['Python', 'scikit-learn', 'TF-IDF', 'NLP', 'Gradio'],
+    features: ['Arabic text cleaning and normalization', 'TF-IDF features with model comparison', '79.5% accuracy, Macro F1 0.778', 'Gradio interface'],
+    github: 'https://github.com/ahmedkemo99/Arabic-Sentiment-Analysis',
+    image: arabicSentimentImage,
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7542935023973367808/',
   },
 ];
 
@@ -52,7 +69,7 @@ export default function Projects() {
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">
-            Three finished builds. Open a project for the full details,
+            Four finished builds. Open a project for the full details,
             or jump straight to the source code.
           </p>
         </div>
@@ -70,6 +87,7 @@ export default function Projects() {
                 viewport={{ once: true, margin: '-60px' }}
                 transition={{ duration: 0.8, delay: i * 0.12, ease: [0.22, 0.61, 0.36, 1] }}
               >
+                {project.image && <img className="project-image" src={project.image} alt={`${project.title} interface`} loading="lazy" />}
                 <div className="icon-badge"><Icon size={26} /></div>
                 <p className="project-cat">{project.categoryLabel}</p>
                 <h3>{project.title}</h3>
@@ -113,6 +131,7 @@ export default function Projects() {
             <div className="modal-scroll">
               <p className="modal-cat">{selected.categoryLabel}</p>
               <h3>{selected.title}</h3>
+              {selected.image && <img className="modal-image" src={selected.image} alt={`${selected.title} interface`} />}
               <h4>Overview</h4>
               <p>{selected.longDescription}</p>
               <h4>Key Features</h4>

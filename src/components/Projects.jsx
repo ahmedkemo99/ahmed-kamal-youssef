@@ -40,17 +40,6 @@ const PROJECTS = [
     github: 'https://github.com/ahmedkemo99/PillSense',
     linkedin: 'https://lnkd.in/p/dkEcpS5F',
   },
-  {
-    id: 7,
-    title: 'Arabic Sentiment Analysis',
-    categoryLabel: 'Machine Learning / NLP',
-    icon: Cpu,
-    description: 'Classifying Arabic text as negative, neutral or positive with classical ML: Arabic cleaning, TF-IDF word + character n-grams, and a Gradio demo.',
-    longDescription: 'Arabic sentiment analysis with explicit handling of morphology, dialect spelling, diacritics and letter variants. Compares Logistic Regression, Naive Bayes and Linear SVM on TF-IDF word (1-2) and character (3-5) n-grams, selected by validation Macro F1. Best model (Logistic Regression) reached 79.5% accuracy and 0.778 Macro F1 on a held-out test split of 2,829 Arabic texts.',
-    tech: ['Python', 'scikit-learn', 'TF-IDF', 'Gradio', 'pandas'],
-    features: ['Arabic cleaning and letter normalization', 'TF-IDF word + character n-grams', 'Logistic Regression vs Naive Bayes vs Linear SVM', '79.5% test accuracy, 0.778 Macro F1', 'Gradio demo'],
-    github: 'https://github.com/ahmedkemo99/Arabic-Sentiment-Analysis',
-  },
 ];
 
 export default function Projects() {
@@ -63,7 +52,7 @@ export default function Projects() {
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">
-            Four finished builds. Open a project for the full details,
+            Three finished builds. Open a project for the full details,
             or jump straight to the source code.
           </p>
         </div>

@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Cpu, Globe, ChevronRight } from 'lucide-react';
 import { GitHubIcon } from './SocialIcons';
 import Modal from './Modal';
-import { fixpointImage, realEstateImage, pillSenseImage, arabicSentimentImage } from '../data/projectImages';
+import { fixpointImage, realEstateImage, pillSenseImage, arabicSentimentImage, paperRagImage } from '../data/projectImages';
 
 const PROJECTS = [
   {
@@ -57,6 +57,19 @@ const PROJECTS = [
     image: arabicSentimentImage,
     linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7542935023973367808/',
   },
+  {
+    id: 8,
+    title: 'Paper RAG QA',
+    categoryLabel: 'AI / RAG',
+    icon: Cpu,
+    description: 'Retrieval-augmented QA over "Attention Is All You Need": section chunking, TF-IDF retrieval, and answers that name their source section.',
+    longDescription: 'Ask questions about the Transformer paper (arXiv:1706.03762). The paper is split into its seven main sections, each chunk keeps its section name, and every answer names the section it came from. Default retrieval is pure-Python TF-IDF over short original section summaries (demo corpus, runs offline); Gemini answering is optional via GEMINI_API_KEY, and load_pdf_sections() supports the full PDF. Includes a Gradio UI and retrieval tests.',
+    tech: ['Python', 'RAG', 'TF-IDF', 'Gemini', 'Gradio'],
+    features: ['Seven-section paper chunking with section metadata', 'Pure-Python TF-IDF retrieval, runs offline', 'Optional Gemini answering from retrieved passages', 'Full-PDF support and retrieval tests'],
+    github: 'https://github.com/ahmedkemo99/Paper-RAG-QA',
+    image: paperRagImage,
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:share:7543290508362825728/',
+  },
 ];
 
 export default function Projects() {
@@ -69,7 +82,7 @@ export default function Projects() {
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">
-            Four finished builds. Open a project for the full details,
+            Five finished builds. Open a project for the full details,
             or jump straight to the source code.
           </p>
         </div>

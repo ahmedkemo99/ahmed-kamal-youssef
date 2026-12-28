@@ -6,6 +6,15 @@ import BackEndCertificate from '../assets/BackEnd.webp';
 
 const CERTIFICATES = [
   {
+    title: 'Agents & Agentic AI Fundamentals',
+    issuer: 'Intel',
+    date: 'Issued Dec 2026 · Expires Jun 2028',
+    detail: 'Credly badge',
+    image: 'https://images.credly.com/images/528f2824-e38f-445a-affe-52ba63b9d164/blob',
+    file: 'https://www.credly.com/badges/73a32673-d2a4-41d4-bc8f-80e34caebf2e',
+    alt: 'Intel Agents and Agentic AI Fundamentals Credly badge',
+  },
+  {
     title: 'Artificial Intelligence (AI)',
     issuer: 'NTI / Huawei Egyptian Talent Academy Track',
     date: '20 Sep – 6 Oct 2026',

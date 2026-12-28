@@ -68,7 +68,7 @@ const PROJECTS = [
     features: ['Seven-section paper chunking with section metadata', 'Pure-Python TF-IDF retrieval, runs offline', 'Optional Gemini answering from retrieved passages', 'Full-PDF support and retrieval tests'],
     github: 'https://github.com/ahmedkemo99/Paper-RAG-QA',
     image: paperRagImage,
-    linkedin: 'https://www.linkedin.com/feed/update/urn:li:share:7543290508362825728/',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7543294676074790912/',
   },
 ];
 

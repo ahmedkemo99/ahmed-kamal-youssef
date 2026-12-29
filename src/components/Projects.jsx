@@ -4,6 +4,7 @@ import { Cpu, Globe, ChevronRight } from 'lucide-react';
 import { GitHubIcon } from './SocialIcons';
 import Modal from './Modal';
 import { fixpointImage, realEstateImage, pillSenseImage, arabicSentimentImage, paperRagImage, netflixImage } from '../data/projectImages';
+import { yoloImage } from '../data/yoloImage';
 
 const PROJECTS = [
   {
@@ -83,6 +84,19 @@ const PROJECTS = [
     image: netflixImage,
     linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7543670771340951552/',
   },
+  {
+    id: 10,
+    title: 'Bus & Truck Detection — YOLO11',
+    categoryLabel: 'Computer Vision',
+    icon: Cpu,
+    description: 'Detect buses and trucks in street photos with fine-tuned YOLO11: paste an image URL or upload a photo and get every vehicle boxed and scored.',
+    longDescription: 'Fine-tuned YOLO11n on 12,439 Open Images bus/truck photos for 5 epochs, reaching mAP50 0.908 and mAP50-95 0.714 on 2,786 validation images (Bus mAP50 0.921, Truck 0.896; precision 0.860, recall 0.833). The Gradio demo takes an image URL or an uploaded photo and returns the annotated image with each vehicle boxed, labelled and scored. The fine-tuned weights are not committed; drop best.pt into weights/ and the demo uses it, otherwise it falls back to pretrained yolo11n.pt filtered to bus/truck.',
+    tech: ['Python', 'YOLO11', 'Ultralytics', 'OpenCV', 'Gradio'],
+    features: ['Image URL by text, photo by file upload', 'mAP50 0.908 on 2,786 validation images', 'Annotated detections with confidence and box', 'Tests for detection formatting and weights fallback'],
+    github: 'https://github.com/ahmedkemo99/YOLO-Bus-Truck-Detection',
+    image: yoloImage,
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7543682058930421760/',
+  },
 ];
 
 export default function Projects() {
@@ -95,7 +109,7 @@ export default function Projects() {
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">
-            Six finished builds. Open a project for the full details,
+            Seven finished builds. Open a project for the full details,
             or jump straight to the source code.
           </p>
         </div>

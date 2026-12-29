@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Cpu, Globe, ChevronRight } from 'lucide-react';
 import { GitHubIcon } from './SocialIcons';
 import Modal from './Modal';
-import { fixpointImage, realEstateImage, pillSenseImage, arabicSentimentImage, paperRagImage } from '../data/projectImages';
+import { fixpointImage, realEstateImage, pillSenseImage, arabicSentimentImage, paperRagImage, netflixImage } from '../data/projectImages';
 
 const PROJECTS = [
   {
@@ -70,6 +70,19 @@ const PROJECTS = [
     image: paperRagImage,
     linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7543294676074790912/',
   },
+  {
+    id: 9,
+    title: 'Netflix Churn Prediction',
+    categoryLabel: 'Machine Learning',
+    icon: Cpu,
+    description: 'Predict which streaming customers will cancel: one customer by text or many by CSV upload, each with a churn risk score.',
+    longDescription: 'Enter one customer\'s details for a stay/cancel answer with a risk score, or upload a CSV of many customers and get a prediction for every one. Includes one-hot encoding, in-pipeline median imputation, class-balanced model variants and model selection by churn F1 instead of accuracy. Honest evaluation: the dataset is fully synthetic with a randomly generated churn label, so the best churn F1 is 0.354 (balanced Logistic Regression, recall 0.528) while SVM reaches 0.735 accuracy with zero recall. The reusable value is the pipeline and the two-input Gradio interface.',
+    tech: ['Python', 'scikit-learn', 'Pandas', 'Gradio'],
+    features: ['One customer by text, many by CSV upload', 'Churn probability and risk level per customer', 'Model selection by churn F1, not accuracy', 'Honest synthetic-data evaluation with tests'],
+    github: 'https://github.com/ahmedkemo99/Netflix-Churn-Prediction',
+    image: netflixImage,
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7543670771340951552/',
+  },
 ];
 
 export default function Projects() {
@@ -82,7 +95,7 @@ export default function Projects() {
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">
-            Five finished builds. Open a project for the full details,
+            Six finished builds. Open a project for the full details,
             or jump straight to the source code.
           </p>
         </div>

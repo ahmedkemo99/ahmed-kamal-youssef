@@ -5,6 +5,7 @@ import { GitHubIcon } from './SocialIcons';
 import Modal from './Modal';
 import { fixpointImage, realEstateImage, pillSenseImage, arabicSentimentImage, paperRagImage, netflixImage } from '../data/projectImages';
 import { yoloImage } from '../data/yoloImage';
+import { energyImage } from '../data/energyImage';
 
 const PROJECTS = [
   {
@@ -97,6 +98,19 @@ const PROJECTS = [
     image: yoloImage,
     linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7543682058930421760/',
   },
+  {
+    id: 11,
+    title: 'Energy Measurement',
+    categoryLabel: 'Time Series / Machine Learning',
+    icon: Cpu,
+    description: 'Forecast next-hour household electricity use from typed readings or an uploaded hourly CSV, with a high-usage alert and 24-hour backtest.',
+    longDescription: 'Built on 34,211 real hourly readings from the UCI Individual Household Electric Power Consumption dataset (one house in Sceaux, France, 2006–2010). Lag features from 1–168 hours, rolling averages and calendar features predict next hour mean power in kW. On a chronological 80/20 split, Random Forest reached MAE 0.326 kW and XGBoost 0.329 kW versus 0.395 kW for repeating the last hour; XGBoost ships as portable JSON. The Gradio demo accepts typed readings or an hourly CSV and backtests the last 24 hours. Retraining on local data is needed before trusting it on a different home.',
+    tech: ['Python', 'XGBoost', 'scikit-learn', 'Pandas', 'Gradio'],
+    features: ['Typed readings or hourly CSV upload', 'MAE 0.326 kW vs 0.395 kW persistence baseline', 'Next-hour forecast with high-usage alert', 'Last-24-hours actual vs forecast backtest'],
+    github: 'https://github.com/ahmedkemo99/Energy-Measurement',
+    image: energyImage,
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7544016009792237568/',
+  },
 ];
 
 export default function Projects() {
@@ -109,7 +123,7 @@ export default function Projects() {
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">
-            Seven finished builds. Open a project for the full details,
+            Eight finished builds. Open a project for the full details,
             or jump straight to the source code.
           </p>
         </div>

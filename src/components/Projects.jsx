@@ -6,6 +6,7 @@ import Modal from './Modal';
 import { fixpointImage, realEstateImage, pillSenseImage, arabicSentimentImage, paperRagImage, netflixImage } from '../data/projectImages';
 import { yoloImage } from '../data/yoloImage';
 import { energyImage } from '../data/energyImage';
+import { shiftHandoverImage } from '../data/shiftHandoverImage';
 
 const PROJECTS = [
   {
@@ -111,6 +112,19 @@ const PROJECTS = [
     image: energyImage,
     linkedin: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7544016009792237568/',
   },
+  {
+    id: 12,
+    title: 'Shift Handover AI',
+    categoryLabel: 'Machine Learning / Workforce Analytics',
+    icon: Cpu,
+    description: 'Score an upcoming shift before it starts: handover completion probability with a risk band, expected lateness, and a concrete recommended action.',
+    longDescription: 'Takes 10 roster fields per upcoming shift and returns the probability of a complete handover with a Low/Medium/High risk band, expected lateness in minutes with a calibrated 80% interval (80.2% actual coverage), and a recommended action such as assigning a supervisor or adding staff. Class imbalance (~64/36) is handled with balanced sample weights, regularized models and Platt calibration, selected by validation macro-F1 with an accuracy floor; the test split was used once. On 4,500 held-out shifts: 0.682 balanced accuracy, 0.675 macro-F1, 0.749 ROC-AUC, 65% recall on incomplete handovers, lateness MAE 3.07 minutes vs a 4.06 median baseline, with no overfitting gap (train 0.694 vs test 0.692). Training data is synthetic from a documented simulator (disclosed in the repo) because no real roster data was available; the system is built to retrain on real attendance records. The Gradio demo scores one shift from a form or a whole roster CSV sorted riskiest-first.',
+    tech: ['Python', 'scikit-learn', 'XGBoost', 'Pandas', 'Gradio'],
+    features: ['One shift by form, whole roster by CSV upload', 'Completion probability, risk band and recommended action', '0.682 balanced accuracy, 0.675 macro-F1 on held-out test', 'Calibrated probabilities and 80% lateness interval'],
+    github: 'https://github.com/ahmedkemo99/Shift-Handover-AI',
+    image: shiftHandoverImage,
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7544374413069094913/',
+  },
 ];
 
 export default function Projects() {
@@ -123,7 +137,7 @@ export default function Projects() {
           <p className="section-eyebrow">Selected Work</p>
           <h2>Featured Projects</h2>
           <p className="section-sub">
-            Eight finished builds. Open a project for the full details,
+            Nine finished builds. Open a project for the full details,
             or jump straight to the source code.
           </p>
         </div>

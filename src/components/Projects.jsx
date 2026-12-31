@@ -123,7 +123,7 @@ const PROJECTS = [
     features: ['One shift by form, whole roster by CSV upload', 'Team history, staffing ratio, fatigue, faults, pending tasks, notes NLP', '0.819 accuracy, 0.807 balanced accuracy, 0.811 macro-F1 on held-out test', 'MLP + XGBoost + Logistic ensemble, 5-fold CV, no overfitting gap'],
     github: 'https://github.com/ahmedkemo99/Shift-Handover-AI',
     image: shiftHandoverImage,
-    linkedin: 'https://www.linkedin.com/feed/update/urn:li:ugcPost:7544390063514783744/',
+    linkedin: 'https://www.linkedin.com/feed/update/urn:li:activity:7544403809754767360/',
   },
 ];
 
